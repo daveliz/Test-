@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lave Auto Bastien | Lavage extérieur libre-service à Québec</title>
-<meta name="description" content="Lave-auto libre-service au 1766, boulevard Bastien, à Québec. Lavage extérieur haute pression, brosse moussante et cire, avec le propriétaire sur place.">
+<title>Lave-Auto Bastien | Lavage extérieur libre-service à Québec</title>
+<meta name="description" content="Lave-auto libre-service intérieur au 1766, boulevard Bastien, à Québec. 5 îlots avec pistolet à pression et brosse moussante, ouvert 7 jours de 7 h à 21 h. Crédit, débit ou comptant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -287,6 +287,161 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; }
 }
+
+/* ---------- Paiement ---------- */
+.paiement { padding-block: var(--e-9); }
+.section-titre {
+  margin: 0;
+  font-size: clamp(var(--t-xl), 1.8rem + 2vw, var(--t-2xl));
+  line-height: 1.02;
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--large);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.section-intro { margin: var(--e-4) 0 0; max-width: var(--mesure); color: var(--encre-douce); }
+.circuit {
+  margin-top: var(--e-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem auto 5rem minmax(0, 0.9fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+}
+.source {
+  background: var(--surface-1);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon-panneau);
+  padding: var(--e-5);
+}
+.source + .source { margin-top: var(--e-4); }
+.source h3, .destination h3 {
+  margin: 0;
+  font-size: var(--t-md);
+  line-height: var(--lh-titre);
+  font-weight: 750;
+  font-variation-settings: "wdth" 112;
+}
+.source p, .destination p { margin: var(--e-2) 0 0; font-size: var(--t-sm); color: var(--encre-douce); }
+.billets { display: flex; gap: var(--e-2); margin-top: var(--e-3); }
+.billet {
+  font-size: var(--t-xs); font-weight: 700;
+  padding: var(--e-1) var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sources { grid-column: 1; grid-row: 1 / span 2; }
+.fourche { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; position: relative; }
+.fourche::before {  /* deux branches qui se rejoignent */
+  content: ""; position: absolute;
+  left: 0; right: 50%; top: 25%; bottom: 25%;
+  border: 2px solid var(--encre); border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+.fourche::after {
+  content: ""; position: absolute; left: 50%; right: 0; top: 50%;
+  border-top: 2px solid var(--encre);
+}
+.jeton {
+  grid-column: 3; grid-row: 1 / span 2;
+  width: 11rem; aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--jaune-baie);
+  box-shadow: inset 0 0 0 10px #E5B41C, inset 0 0 0 12px var(--encre);
+  display: grid; place-content: center; text-align: center;
+}
+.jeton__valeur {
+  font-size: 3.5rem; line-height: 0.9; font-weight: 900;
+  font-variation-settings: "wdth" var(--etroit);
+}
+.jeton__nom { font-size: var(--t-sm); font-weight: 600; margin-top: var(--e-1); }
+.fleche { grid-column: 4; grid-row: 1 / span 2; border-top: 2px solid var(--encre); position: relative; }
+.fleche::after {
+  content: ""; position: absolute; right: -2px; top: -7px;
+  border: 6px solid transparent; border-left: 9px solid var(--encre); border-right: 0;
+}
+.destination { grid-column: 5; grid-row: 1 / span 2; padding-left: var(--e-4); }
+.destination__grand {
+  display: block;
+  font-size: var(--t-2xl); line-height: 0.9; font-weight: 900;
+  font-variation-settings: "wdth" var(--etroit);
+}
+@media (max-width: 900px) {
+  .circuit { grid-template-columns: 1fr; grid-template-rows: none; justify-items: center; gap: 0; }
+  .sources, .fourche, .jeton, .fleche, .destination { grid-column: 1; grid-row: auto; }
+  .sources { width: 100%; }
+  .fourche, .fleche { width: 2px; height: 2.5rem; background: var(--encre); border: 0; }
+  .fourche::before, .fourche::after, .fleche::after { display: none; }
+  .destination { padding: var(--e-4) 0 0; text-align: center; }
+}
+.annexe {
+  margin-top: var(--e-8);
+  padding-top: var(--e-5);
+  border-top: 2px solid var(--encre);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6);
+}
+@media (max-width: 640px) { .annexe { grid-template-columns: 1fr; } }
+.annexe h3 { margin: 0; font-size: var(--t-md); font-weight: 750; font-variation-settings: "wdth" 112; }
+.annexe p { margin: var(--e-2) 0 0; max-width: var(--mesure); }
+
+/* ---------- Avis ---------- */
+.avis { background: var(--surface-2); color: var(--sur-encre); padding-block: var(--e-9); }
+.avis .section-titre { color: var(--sur-encre); }
+.avis__note { margin: var(--e-3) 0 0; color: var(--sur-encre-doux); font-size: var(--t-sm); }
+.etoiles { color: var(--jaune-baie); letter-spacing: 0.1em; font-size: var(--t-md); }
+.citation-vedette {
+  margin: var(--e-7) 0 0;
+  max-width: 24em;
+  font-size: clamp(var(--t-lg), 1.2rem + 1.6vw, var(--t-xl));
+  line-height: 1.18;
+  font-weight: 600;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.citation-vedette p { margin: 0; }
+.citations {
+  margin-top: var(--e-7);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6);
+  max-width: 56rem;
+}
+@media (max-width: 720px) { .citations { grid-template-columns: 1fr; } }
+.citations blockquote { margin: 0; padding-left: var(--e-4); border-left: 3px solid var(--jaune-baie); }
+.citations p { margin: 0; color: #C9D5DC; }
+.avis .bouton--secondaire { border-color: var(--sur-encre); color: var(--sur-encre); margin-top: var(--e-7); }
+.avis .bouton--secondaire:hover { background: var(--sur-encre); color: var(--encre); }
+
+/* ---------- Heures et adresse ---------- */
+.heures { padding-block: var(--e-9) var(--e-8); }
+.heures .conteneur {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--e-8); align-items: end;
+}
+@media (max-width: 900px) { .heures .conteneur { grid-template-columns: 1fr; gap: var(--e-6); } }
+.heures__grand {
+  margin: var(--e-3) 0 0;
+  white-space: nowrap;
+  font-size: clamp(3rem, 1.6rem + 5.2vw, 6.5rem);
+  line-height: var(--lh-serre);
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--large);
+  letter-spacing: -0.035em;
+}
+.heures__jours { margin: var(--e-3) 0 0; font-size: var(--t-md); }
+.statut {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  font-size: var(--t-sm); font-weight: 600;
+}
+.statut__voyant { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--filet); }
+.statut[data-etat="ouvert"] .statut__voyant { background: #2E9B5B; box-shadow: 0 0 0 3px rgba(46, 155, 91, 0.2); }
+.statut[data-etat="ferme"] .statut__voyant { background: #B8473A; }
+.adresse { font-style: normal; font-size: var(--t-md); line-height: 1.4; }
+.adresse strong { font-weight: 750; font-variation-settings: "wdth" 112; }
+.pied {
+  border-top: 1px solid var(--filet);
+  padding-block: var(--e-5);
+  font-size: var(--t-xs);
+  color: var(--encre-douce);
+}
 </style>
 </head>
 <body>
@@ -297,12 +452,13 @@ a { color: inherit; }
       <span class="marque__pastille" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#14232F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 5.5 7.4 5.5 10.6a5.5 5.5 0 0 1-11 0C6.5 10.4 9 7.2 12 3Z"/></svg>
       </span>
-      Lave Auto Bastien
+      Lave-Auto Bastien
     </a>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="#cycles">Les cycles</a>
-      <a href="#pourquoi">Pourquoi ici</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=1766+boulevard+Bastien+Qu%C3%A9bec">Nous trouver</a>
+      <a href="#passage">Votre passage</a>
+      <a href="#paiement">Paiement</a>
+      <a href="#avis">Avis</a>
+      <a href="#heures">Heures et adresse</a>
     </nav>
   </div>
 </header>
@@ -311,54 +467,54 @@ a { color: inherit; }
   <section class="hero" aria-labelledby="hero-titre">
     <div class="conteneur">
       <div class="hero__entete">
-        <p class="hero__lieu">Lavage extérieur libre-service, 1766, boulevard Bastien, Québec</p>
+        <p class="hero__lieu">Lavage extérieur et libre-service de votre véhicule, ouvert 7 jours de 7 h à 21 h</p>
         <h1 class="hero__titre" id="hero-titre">Le sel de l’hiver part ici.</h1>
       </div>
       <div class="hero__texte">
         <p class="hero__chapeau">
-          Vous tenez la lance, on fournit la pression. Eau chaude, savon,
-          brosse moussante et cire dans une baie à l’abri. Vous lavez à votre
-          rythme et le propriétaire est sur place si vous avez besoin d’un coup de main.
+          Cinq îlots à l’intérieur, chacun avec son pistolet à pression et sa
+          brosse moussante. Vous lavez à l’abri, à votre rythme, et vous payez
+          par crédit, débit ou argent comptant.
         </p>
         <div class="actions">
           <a class="bouton bouton--principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=1766+boulevard+Bastien+Qu%C3%A9bec">Obtenir l’itinéraire</a>
-          <a class="bouton bouton--secondaire" href="#cycles">Voir les cycles de lavage</a>
+          <a class="bouton bouton--secondaire" href="#passage">Voir comment ça marche</a>
         </div>
       </div>
 
-      <div class="panneau" id="cycles" aria-labelledby="panneau-titre">
+      <div class="panneau" id="passage" aria-labelledby="panneau-titre">
         <div class="panneau__tete">
-          <h2 class="panneau__titre" id="panneau-titre">Sélecteur de la baie</h2>
-          <p class="panneau__aide">Touchez un cycle pour voir son rôle</p>
+          <h2 class="panneau__titre" id="panneau-titre">Votre passage, étape par étape</h2>
+          <p class="panneau__aide">Touchez une étape</p>
         </div>
 
         <div class="ecran" aria-live="polite">
           <div class="ecran__numero" id="ecran-numero">1</div>
           <div>
-            <p class="ecran__nom" id="ecran-nom">Prélavage</p>
-            <p class="ecran__texte" id="ecran-texte">Une solution qui ramollit le calcium, la boue et les insectes collés. Laissez agir une minute avant de passer au savon.</p>
+            <p class="ecran__nom" id="ecran-nom">Prenez vos jetons</p>
+            <p class="ecran__texte" id="ecran-texte">Par carte de crédit ou de débit, vous obtenez des jetons de 2 $. En argent comptant, la machine à monnaie accepte les billets de 5, 10 et 20 $.</p>
           </div>
         </div>
 
         <ul class="cycles" role="list">
           <li><button class="cycle" type="button" aria-pressed="true" data-n="1"
-            data-nom="Prélavage"
-            data-texte="Une solution qui ramollit le calcium, la boue et les insectes collés. Laissez agir une minute avant de passer au savon."><span class="cycle__voyant"></span>Prélavage</button></li>
+            data-nom="Prenez vos jetons"
+            data-texte="Par carte de crédit ou de débit, vous obtenez des jetons de 2 $. En argent comptant, la machine à monnaie accepte les billets de 5, 10 et 20 $."><span class="cycle__voyant"></span>Jetons</button></li>
           <li><button class="cycle" type="button" aria-pressed="false" data-n="2"
-            data-nom="Savon haute pression"
-            data-texte="Le gros du travail. Gardez la lance à une trentaine de centimètres et commencez par le bas de caisse et les passages de roue, là où le sel s’accumule."><span class="cycle__voyant"></span>Savon haute pression</button></li>
-          <li><button class="cycle" type="button" aria-pressed="false" data-n="3" data-mousse
+            data-nom="Entrez dans un îlot"
+            data-texte="Cinq îlots fermés par des rideaux, dans un bâtiment fermé, à l’abri du vent. Vous restez au sec, même en plein mois de janvier."><span class="cycle__voyant"></span>Îlot</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="3" data-eau
+            data-nom="Pistolet à pression"
+            data-texte="Commencez par le bas de caisse et les passages de roue, là où le calcium s’accumule. Gardez le jet à une trentaine de centimètres de la peinture."><span class="cycle__voyant"></span>Pistolet à pression</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="4" data-mousse
             data-nom="Brosse moussante"
-            data-texte="Pour la saleté qui résiste au jet. Rincez la brosse avant de l’appliquer sur la carrosserie, puis travaillez de haut en bas."><span class="cycle__voyant"></span>Brosse moussante</button></li>
-          <li><button class="cycle" type="button" aria-pressed="false" data-n="4" data-eau
+            data-texte="Pour ce que le jet seul ne décolle pas. Rincez la brosse avant de l’appliquer, puis travaillez du toit vers le bas."><span class="cycle__voyant"></span>Brosse moussante</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="5" data-eau
             data-nom="Rinçage"
-            data-texte="Retirez tout le savon, du toit vers le bas. N’oubliez pas les joints de portes et le dessous des rétroviseurs."><span class="cycle__voyant"></span>Rinçage</button></li>
-          <li><button class="cycle" type="button" aria-pressed="false" data-n="5"
-            data-nom="Cire"
-            data-texte="Une couche protectrice qui fait perler l’eau et aide la saleté à moins coller jusqu’au prochain lavage."><span class="cycle__voyant"></span>Cire</button></li>
-          <li><button class="cycle" type="button" aria-pressed="false" data-n="6" data-eau
-            data-nom="Rinçage sans traces"
-            data-texte="De l’eau adoucie pour finir. Elle sèche sans laisser de cernes de calcaire sur les vitres et la peinture foncée."><span class="cycle__voyant"></span>Rinçage sans traces</button></li>
+            data-texte="Reprenez le pistolet et retirez toute la mousse, du haut vers le bas. Pensez aux joints de portes et au dessous des rétroviseurs."><span class="cycle__voyant"></span>Rinçage</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="6"
+            data-nom="Aspirateur"
+            data-texte="Deux aspirateurs sont installés à l’extérieur pour balayer l’intérieur de votre véhicule avant de reprendre la route."><span class="cycle__voyant"></span>Aspirateur</button></li>
         </ul>
       </div>
     </div>
@@ -371,32 +527,124 @@ a { color: inherit; }
       <div>
         <h2 class="valeur__titre" id="valeur-titre">Un lavage fait par vous, avec le bon équipement.</h2>
         <p class="valeur__intro">
-          Pas de rouleaux, pas de file pour un lavage minuté par quelqu’un d’autre.
+          Pas de rouleaux, pas de lavage minuté par quelqu’un d’autre.
           Vous décidez où insister et combien de temps y mettre.
         </p>
       </div>
 
       <ul class="raisons" role="list">
         <li class="raison">
+          <h3>Une brosse dans chaque îlot</h3>
+          <p>La plupart des lave-autos offrent seulement un jet de mousse. Ici, chacun des cinq îlots a sa brosse moussante en plus du pistolet à pression.</p>
+        </li>
+        <li class="raison">
+          <h3>À l’intérieur, beau temps mauvais temps</h3>
+          <p>Le bâtiment est complètement fermé. Pas de vent, pas de neige qui revole sur une auto fraîchement rincée.</p>
+        </li>
+        <li class="raison">
           <h3>Aucun rouleau sur votre peinture</h3>
-          <p>Le jet haute pression et la brosse que vous guidez vous-même évitent les micro-rayures des lave-autos à rouleaux. C’est vous qui contrôlez ce qui touche la carrosserie.</p>
+          <p>C’est vous qui guidez le jet et la brosse. Rien ne frotte votre carrosserie sans que vous l’ayez décidé.</p>
         </li>
         <li class="raison">
-          <h3>Vous payez le temps utilisé</h3>
-          <p>Un rinçage rapide après une tempête ou un lavage complet avant de vendre l’auto : la minuterie roule seulement quand vous lavez.</p>
-        </li>
-        <li class="raison">
-          <h3>Le dessous de caisse aussi</h3>
-          <p>La lance atteint là où le calcium fait le plus de dommages : les bas de caisse, les ailes intérieures et les passages de roue.</p>
-        </li>
-        <li class="raison">
-          <h3>Quelqu’un sur place</h3>
-          <p>Le propriétaire est là pour vous montrer le sélecteur, changer de la monnaie ou vous dépanner si une baie fait des siennes.</p>
+          <h3>Le proprio sur place</h3>
+          <p>Une question sur l’équipement ou besoin d’un lot de jetons ? Le propriétaire est là pour vous répondre.</p>
         </li>
       </ul>
     </div>
   </section>
+
+  <section class="paiement" id="paiement" aria-labelledby="paiement-titre">
+    <div class="conteneur">
+      <h2 class="section-titre" id="paiement-titre">Carte ou comptant, tout mène au jeton.</h2>
+      <p class="section-intro">Trois façons de payer, une seule monnaie dans les îlots.</p>
+
+      <div class="circuit">
+        <div class="sources">
+          <div class="source">
+            <h3>Carte de crédit ou de débit</h3>
+            <p>Payez par carte et obtenez des jetons de 2 $ chacun. Un lot de jetons est offert sur demande seulement.</p>
+          </div>
+          <div class="source">
+            <h3>Argent comptant</h3>
+            <p>La machine à monnaie échange vos billets.</p>
+            <div class="billets" aria-label="Billets acceptés : 5, 10 et 20 dollars">
+              <span class="billet">5 $</span><span class="billet">10 $</span><span class="billet">20 $</span>
+            </div>
+          </div>
+        </div>
+        <div class="fourche" aria-hidden="true"></div>
+        <div class="jeton">
+          <span class="jeton__valeur">2 $</span>
+          <span class="jeton__nom">par jeton</span>
+        </div>
+        <div class="fleche" aria-hidden="true"></div>
+        <div class="destination">
+          <span class="destination__grand">5 îlots</span>
+          <h3 class="sr">Îlots de lavage</h3>
+          <p>Pistolet à pression et brosse moussante dans chacun.</p>
+        </div>
+      </div>
+
+      <div class="annexe">
+        <div>
+          <h3>Deux aspirateurs à l’extérieur</h3>
+          <p>Pour balayer l’habitacle une fois la carrosserie propre.</p>
+        </div>
+        <div>
+          <h3>Extérieur seulement</h3>
+          <p>Le lavage libre-service est conçu pour l’extérieur du véhicule. Pour l’intérieur, utilisez les aspirateurs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="avis" aria-labelledby="avis-titre">
+    <div class="conteneur">
+      <h2 class="section-titre" id="avis-titre">Ce qu’en disent nos clients</h2>
+      <p class="avis__note"><span class="etoiles" aria-hidden="true">★★★★★</span><span class="sr">5 étoiles sur 5</span></p>
+
+      <blockquote class="citation-vedette">
+        <p>« Le seul lave-auto à Québec qui met à disposition des brosses pour laver son auto. Bien plus pratique et efficace que le simple “jet de mousse” de 99 % des autres lave-autos ! »</p>
+      </blockquote>
+
+      <div class="citations">
+        <blockquote>
+          <p>« Vraiment génial comme principe. C’est efficace et l’environnement est complètement fermé alors pour donner un coup de propre même en hiver, c’est parfait. Proprio très sympathique ! »</p>
+        </blockquote>
+        <blockquote>
+          <p>« Wow ! Très bel endroit et très belles installations, je recommande ! »</p>
+        </blockquote>
+      </div>
+
+      <a class="bouton bouton--secondaire" href="https://www.google.com/maps/search/?api=1&amp;query=Lave-Auto+Bastien+1766+boulevard+Bastien+Qu%C3%A9bec">Laisser un avis sur Google</a>
+    </div>
+  </section>
+
+  <section class="heures" id="heures" aria-labelledby="heures-titre">
+    <div class="conteneur">
+      <div>
+        <h2 class="sr" id="heures-titre">Heures et adresse</h2>
+        <p class="statut" id="statut" data-etat=""><span class="statut__voyant"></span><span id="statut-texte">Ouvert tous les jours</span></p>
+        <p class="heures__grand">7&nbsp;h à 21&nbsp;h</p>
+        <p class="heures__jours">Tous les jours, du lundi au dimanche.</p>
+      </div>
+      <div>
+        <address class="adresse">
+          <strong>Lave-Auto Bastien</strong><br>
+          1766, boulevard Bastien<br>
+          Québec (Québec)
+        </address>
+        <div class="actions">
+          <a class="bouton bouton--principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=1766+boulevard+Bastien+Qu%C3%A9bec">Obtenir l’itinéraire</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="pied">
+  <div class="conteneur">Lave-Auto Bastien, lavage extérieur et libre-service de votre véhicule.</div>
+</footer>
 
 <script>
   (function () {
@@ -413,6 +661,18 @@ a { color: inherit; }
         texte.textContent = b.dataset.texte;
       });
     });
+
+    // Statut en direct, à l'heure de Québec (7 h à 21 h, tous les jours)
+    try {
+      var h = Number(new Intl.DateTimeFormat('fr-CA', {
+        timeZone: 'America/Toronto', hour: 'numeric', hourCycle: 'h23'
+      }).format(new Date()));
+      var statut = document.getElementById('statut');
+      var ouvert = h >= 7 && h < 21;
+      statut.dataset.etat = ouvert ? 'ouvert' : 'ferme';
+      document.getElementById('statut-texte').textContent =
+        ouvert ? 'Ouvert en ce moment, jusqu’à 21 h' : 'Fermé en ce moment, on ouvre à 7 h';
+    } catch (e) {}
   })();
 </script>
 </body>
