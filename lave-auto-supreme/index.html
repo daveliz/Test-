@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lave-auto Suprême | Lavage à la main et esthétique automobile à Québec</title>
-<meta name="claude:search" content="Maquette de refonte du site d'un lave-auto à la main et centre d'esthétique automobile à Québec. On y passe une raclette sur un panneau de carrosserie couvert de calcium, on choisit son type de véhicule pour voir le prix des forfaits, et on voit la frise de protection du traitement Nano, la carte privilège, l'adresse et les heures. Page d'accueil de commerce local en bleu nuit et bleu lave-glace.">
+<meta name="claude:search" content="Maquette de refonte du site d'un lave-auto à la main et centre d'esthétique automobile à Québec. On y passe une raclette sur un panneau de carrosserie couvert de calcium, on choisit son type de véhicule pour voir le prix des forfaits, et on voit la frise de protection du traitement Nano, la carte privilège et ce qu'elle comprend, l'adresse et les heures. Page d'accueil de commerce local en bleu nuit et bleu lave-glace.">
 <meta name="description" content="Lavage à la main, esthétique automobile, traitement Nano et réparation de pare-brise au 165, boulevard Louis-XIV, à Québec, près des Galeries de la Capitale. 418 624-1078.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -708,6 +708,76 @@ a { color: inherit; }
   .carte-objet { max-width: 420px; }
 }
 
+/* Ce que la carte comprend : chaque case est une utilisation, comme sur la vraie carte */
+.avantages { margin-top: var(--e-9); }
+.avantages__titre {
+  margin: 0 0 var(--e-5);
+  font-size: var(--t-l);
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.avantages__liste {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--mousse);
+  border: 1px solid var(--trait);
+  border-radius: var(--r-panneau);
+}
+.avantage {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--e-6);
+  align-items: center;
+  padding: var(--e-6) clamp(20px, 4vw, 48px);
+}
+.avantage + .avantage { border-top: 1px solid var(--trait); }
+.poincons {
+  display: grid;
+  grid-template-columns: repeat(6, 34px);
+  gap: 6px;
+}
+.poincons span {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--bitume);
+  border-radius: 4px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.avantage__nom {
+  margin: 0;
+  font-variation-settings: "wdth" 112;
+  font-weight: 750;
+  font-size: var(--t-m);
+  line-height: 1.2;
+}
+.avantage__detail { margin: var(--e-2) 0 0; color: var(--acier); max-width: 60ch; }
+.prix-v { white-space: nowrap; }
+.rabais {
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 850;
+  font-size: var(--t-3xl);
+  line-height: 1;
+  color: var(--lave-glace);
+  white-space: nowrap;
+}
+.rabais__liste {
+  list-style: none; margin: var(--e-3) 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--e-2);
+}
+.rabais__liste li {
+  padding: var(--e-1) var(--e-3);
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  font-size: var(--t-s);
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .avantage { grid-template-columns: 1fr; gap: var(--e-4); }
+  .rabais { font-size: var(--t-2xl); }
+}
+
 /* ============================================================
    Nous trouver
    ============================================================ */
@@ -1000,11 +1070,58 @@ a { color: inherit; }
       </div>
       <div class="privilege__texte">
         <h2 class="titre" id="carte-titre">Payez une fois, revenez toute l'année.</h2>
-        <p>La carte privilège regroupe plusieurs services d'entretien à prix réduit. Vous la présentez au comptoir à chaque visite, et on s'occupe du reste.</p>
+        <p>Douze lavages extérieurs, un lavage complet et des services d'esthétique gratuits ou à moitié prix. Vous la présentez au comptoir à chaque visite, et on coche une case.</p>
         <div class="privilege__prix">
           <div><strong>325 $</strong><span>à partir de, selon le véhicule</span></div>
         </div>
-        <a class="bouton bouton--contour" href="tel:+14186241078">Demander ce qu'elle comprend pour mon véhicule</a>
+        <a class="bouton bouton--contour" href="tel:+14186241078">Commander la carte au <span class="prix-v">418 624-1078</span></a>
+      </div>
+    </div>
+    <div class="contenant">
+      <div class="avantages">
+        <h3 class="avantages__titre">Ce que la carte comprend</h3>
+        <ul class="avantages__liste">
+          <li class="avantage">
+            <div class="poincons" aria-hidden="true"><span>1</span></div>
+            <div>
+              <p class="avantage__nom">1 lavage intérieur et extérieur gratuit</p>
+              <p class="avantage__detail">Supplément de <span class="prix-v">4&nbsp;$</span> pour un VUS et de <span class="prix-v">8&nbsp;$</span> pour une caravane ou un camion.</p>
+            </div>
+          </li>
+          <li class="avantage">
+            <div class="poincons" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+            <div>
+              <p class="avantage__nom">12 lavages extérieurs gratuits</p>
+              <p class="avantage__detail">Un lavage par mois au maximum. Ajoutez le lavage intérieur pour <span class="prix-v">14&nbsp;$</span> (voiture), <span class="prix-v">16&nbsp;$</span> (VUS) ou <span class="prix-v">18&nbsp;$</span> (camion).</p>
+            </div>
+          </li>
+          <li class="avantage">
+            <div class="poincons" aria-hidden="true"><span>1</span><span>2</span></div>
+            <div>
+              <p class="avantage__nom">2 décontaminations de peinture gratuites</p>
+              <p class="avantage__detail">Avec l'achat d'un cirage à <span class="prix-v">69&nbsp;$</span> (voiture), <span class="prix-v">89&nbsp;$</span> (VUS) ou <span class="prix-v">109&nbsp;$</span> (camion).</p>
+            </div>
+          </li>
+          <li class="avantage">
+            <div class="poincons" aria-hidden="true"><span>1</span><span>2</span></div>
+            <div>
+              <p class="avantage__nom">2 scellants à tissus gratuits</p>
+              <p class="avantage__detail">Avec l'achat d'un shampoing complet à <span class="prix-v">100&nbsp;$</span> (voiture), <span class="prix-v">110&nbsp;$</span> (VUS) ou <span class="prix-v">120&nbsp;$</span> (camion).</p>
+            </div>
+          </li>
+          <li class="avantage">
+            <div class="rabais" aria-hidden="true">50&nbsp;%</div>
+            <div>
+              <p class="avantage__nom">Moitié prix, une fois chacun, sur ces services</p>
+              <ul class="rabais__liste">
+                <li>Traitement Aquapel</li>
+                <li>Polissage des phares</li>
+                <li>Shampoing moteur</li>
+                <li>Shampoing complet</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1017,7 +1134,7 @@ a { color: inherit; }
         <address>165, boulevard Louis-XIV<br>Québec (Québec), secteur Charlesbourg</address>
         <p>Vous avez des courses à faire? Pendant qu'on s'occupe de votre véhicule, les Galeries sont tout près.</p>
         <div class="trouver__liens">
-          <a class="bouton bouton--plein" href="tel:+14186241078">Appeler le 418 624-1078</a>
+          <a class="bouton bouton--plein" href="tel:+14186241078">Appeler le <span class="prix-v">418 624-1078</span></a>
           <a class="bouton bouton--contour" href="https://www.google.com/maps/search/?api=1&amp;query=165+boulevard+Louis-XIV+Qu%C3%A9bec" rel="noopener">Ouvrir l'itinéraire</a>
         </div>
       </div>
