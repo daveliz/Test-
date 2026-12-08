@@ -340,6 +340,9 @@ a { color: inherit; }
 @media (max-width: 520px) {
   .marque__nom { font-size: var(--t-base); white-space: nowrap; }
   .nav__tel { font-size: var(--t-s); }
+  /* Garder le tiers droit du panneau pour la pellicule de sel */
+  .panneau { padding-right: 26%; min-height: 460px; }
+  .panneau__titre { font-size: 2.5rem; }
   .entete__rangee { gap: var(--e-3); }
   .marque__metier { display: none; }
 }
@@ -400,6 +403,164 @@ a { color: inherit; }
   .main__intro .titre { font-size: var(--t-2xl); }
   .etape { grid-template-columns: 3rem 1fr; }
   .etape::before { font-size: var(--t-xl); }
+}
+
+/* ============================================================
+   Forfaits : un prix selon la taille du véhicule
+   ============================================================ */
+.forfaits { padding-block: var(--e-10) var(--e-9); }
+.forfaits__tete {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e-5);
+  align-items: end;
+  margin-bottom: var(--e-7);
+}
+.forfaits__tete .titre { grid-column: 1 / span 7; font-size: var(--t-3xl); }
+.forfaits__tete p { grid-column: 1 / span 6; margin: 0; color: var(--acier); max-width: 46ch; }
+
+/* Sélecteur de véhicule : un vrai groupe radio */
+.vehicules {
+  border: 0; margin: 0 0 var(--e-5); padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4);
+}
+.vehicules legend {
+  float: left;
+  padding: 0;
+  font-size: var(--t-s);
+  font-weight: 600;
+  margin-right: var(--e-2);
+}
+.vehicules__choix {
+  display: inline-flex;
+  background: var(--mousse);
+  border: 1px solid var(--trait);
+  border-radius: calc(var(--r-controle) + 4px);
+  padding: 4px;
+  gap: 4px;
+}
+.vehicules input { position: absolute; opacity: 0; pointer-events: none; }
+.vehicules label {
+  display: block;
+  padding: var(--e-2) var(--e-4);
+  border-radius: var(--r-controle);
+  font-size: var(--t-s);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+.vehicules label:hover { background: var(--glace); }
+.vehicules input:checked + label { background: var(--bitume); color: var(--mousse); }
+.vehicules input:focus-visible + label { outline: 3px solid var(--lave-glace); outline-offset: 2px; }
+
+/* Les forfaits : des rangées de tarif, pas des cartes */
+.tarifs {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--mousse);
+  border: 1px solid var(--trait);
+  border-radius: var(--r-panneau);
+}
+.tarif {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: var(--e-6);
+  padding: var(--e-7) clamp(20px, 4vw, 48px);
+}
+.tarif + .tarif { border-top: 1px solid var(--trait); }
+.tarif__nom {
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 800;
+  font-size: var(--t-xl);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.tarif__resume { margin: var(--e-3) 0 0; color: var(--acier); max-width: 34ch; }
+.tarif__inclus {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--e-2);
+  font-size: var(--t-s);
+  align-self: start;
+}
+.tarif__inclus li {
+  display: grid; grid-template-columns: 18px 1fr; gap: var(--e-3);
+  align-items: baseline;
+}
+.tarif__inclus li::before {
+  content: "";
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--lave-glace);
+  transform: translateY(1px);
+}
+.tarif__prix {
+  text-align: right;
+  align-self: start;
+}
+.tarif__montant {
+  display: block;
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  font-size: var(--t-2xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.tarif__montant.change { animation: goutte .35s ease-out; }
+@keyframes goutte {
+  from { opacity: .2; transform: translateY(-6px); }
+  to   { opacity: 1;  transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tarif__montant.change { animation: none; } }
+.tarif__note { display: block; margin-top: var(--e-2); font-size: var(--t-xs); color: var(--acier); }
+/* À la carte */
+.carte-services {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e-5);
+  margin-top: var(--e-8);
+}
+.carte-services__tete { grid-column: 1 / span 4; }
+.carte-services__tete h3 {
+  margin: 0;
+  font-size: var(--t-l);
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.carte-services__tete p { margin: var(--e-3) 0 0; color: var(--acier); font-size: var(--t-s); max-width: 30ch; }
+.carte-services__liste {
+  grid-column: 6 / -1;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--e-6);
+}
+.carte-services__liste div {
+  padding-block: var(--e-4);
+  border-top: 1px solid var(--trait);
+}
+.carte-services__liste dt { font-weight: 650; }
+.carte-services__liste dd { margin: var(--e-1) 0 0; font-size: var(--t-s); color: var(--acier); }
+
+@media (max-width: 960px) {
+  .tarif { grid-template-columns: 1fr auto; }
+  .tarif__inclus { grid-column: 1 / -1; grid-row: 2; }
+  .carte-services__tete, .carte-services__liste { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .forfaits__tete .titre, .forfaits__tete p { grid-column: 1 / -1; }
+  .forfaits__tete .titre { font-size: var(--t-2xl); }
+}
+@media (max-width: 560px) {
+  .tarif { grid-template-columns: 1fr; gap: var(--e-4); }
+  .tarif__prix { text-align: left; }
+  .tarif__inclus { grid-row: auto; }
+  .carte-services__liste { grid-template-columns: 1fr; }
+  .vehicules__choix { width: 100%; }
+  .vehicules label { padding-inline: var(--e-3); }
+  .vehicules__choix > * { flex: 1; text-align: center; }
 }
 </style>
 </head>
@@ -507,6 +668,81 @@ a { color: inherit; }
     </div>
   </section>
 
+  <!-- ========== Forfaits ========== -->
+  <section class="forfaits" id="forfaits" aria-labelledby="forfaits-titre">
+    <div class="contenant">
+      <div class="forfaits__tete">
+        <h2 class="titre" id="forfaits-titre">Un prix selon la taille de votre véhicule.</h2>
+        <p>Un VUS a plus de tapis à shampouiner qu'une berline. Choisissez votre type de véhicule pour voir le prix exact, taxes en sus.</p>
+      </div>
+
+      <fieldset class="vehicules">
+        <legend>Votre véhicule</legend>
+        <div class="vehicules__choix">
+          <span><input type="radio" name="vehicule" id="v-voiture" value="voiture" checked><label for="v-voiture">Voiture</label></span>
+          <span><input type="radio" name="vehicule" id="v-vus" value="vus"><label for="v-vus">VUS</label></span>
+          <span><input type="radio" name="vehicule" id="v-camion" value="camion"><label for="v-camion">Camion</label></span>
+          <span><input type="radio" name="vehicule" id="v-minivan" value="minivan"><label for="v-minivan">Minivan</label></span>
+        </div>
+      </fieldset>
+
+      <ol class="tarifs" aria-live="polite">
+        <li class="tarif">
+          <div>
+            <h3 class="tarif__nom">Esthétique complète</h3>
+            <p class="tarif__resume">L'intérieur et l'extérieur au complet, pour remettre le véhicule propre après l'hiver ou avant une vente.</p>
+          </div>
+          <ul class="tarif__inclus">
+            <li>Lavage extérieur à la main</li>
+            <li>Aspirateur et nettoyage intérieur complet</li>
+            <li>Shampoing des tapis et des sièges en tissu</li>
+            <li>Nettoyage des plastiques et du tableau de bord</li>
+            <li>Cirage professionnel</li>
+            <li>Vitres intérieures et extérieures</li>
+          </ul>
+          <p class="tarif__prix">
+            <span class="tarif__montant" data-prix='{"voiture":"249,99","vus":"262,99","camion":"275,99","minivan":"303,99"}'>249,99 $</span>
+            <span class="tarif__note" data-note>pour une voiture</span>
+          </p>
+        </li>
+        <!-- Prix « Remise à neuf » : seul le prix voiture (344,99 $) est publié sur le site actuel.
+             Les autres montants appliquent les mêmes écarts que l'esthétique complète. À confirmer avec le commerce. -->
+        <li class="tarif">
+          <div>
+            <h3 class="tarif__nom">Remise à neuf</h3>
+            <p class="tarif__resume">L'esthétique complète, plus le polissage de la peinture pour enlever les micro-rayures et redonner la profondeur de couleur.</p>
+          </div>
+          <ul class="tarif__inclus">
+            <li>Tout le forfait Esthétique complète</li>
+            <li>Polissage de la carrosserie</li>
+            <li>Scellant à peinture</li>
+            <li>Traitement des tissus</li>
+            <li>Reconditionnement des phares</li>
+          </ul>
+          <p class="tarif__prix">
+            <span class="tarif__montant" data-prix='{"voiture":"344,99","vus":"357,99","camion":"370,99","minivan":"398,99"}'>344,99 $</span>
+            <span class="tarif__note" data-note>pour une voiture</span>
+          </p>
+        </li>
+      </ol>
+
+      <div class="carte-services">
+        <div class="carte-services__tete">
+          <h3>À la carte</h3>
+          <p>Le prix dépend du véhicule et de son état. Appelez-nous, on vous le donne au téléphone.</p>
+        </div>
+        <dl class="carte-services__liste">
+          <div><dt>Lavage à la main</dt><dd>Intérieur et extérieur, sans le shampoing.</dd></div>
+          <div><dt>Traitement Nano</dt><dd>Protection de la peinture pour environ deux ans.</dd></div>
+          <div><dt>Traitement Aquapel</dt><dd>La pluie glisse sur le pare-brise.</dd></div>
+          <div><dt>Réparation de pare-brise</dt><dd>On répare l'éclat avant qu'il devienne une fissure.</dd></div>
+          <div><dt>Reconditionnement des phares</dt><dd>Des phares jaunis redeviennent clairs.</dd></div>
+          <div><dt>Shampoing des tapis</dt><dd>Fini les cernes de calcium sur les tapis.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -593,6 +829,23 @@ a { color: inherit; }
     const quand = avant ? 'aujourd’hui' : (j === (jour + 1) % 7 ? 'demain' : noms[j]);
     texte.textContent = 'Fermé pour le moment. On ouvre ' + quand + ' à ' + horaire[j][0] + ' h.';
   }
+})();
+
+/* ---------- Forfaits : prix selon le véhicule ---------- */
+(function () {
+  const noms = { voiture: 'pour une voiture', vus: 'pour un VUS', camion: 'pour un camion', minivan: 'pour une minivan de 6 ou 7 passagers' };
+  document.querySelectorAll('input[name="vehicule"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const v = radio.value;
+      document.querySelectorAll('.tarif').forEach(rangee => {
+        const montant = rangee.querySelector('[data-prix]');
+        const prix = JSON.parse(montant.dataset.prix);
+        montant.textContent = prix[v] + ' $';
+        rangee.querySelector('[data-note]').textContent = noms[v];
+        montant.classList.remove('change'); void montant.offsetWidth; montant.classList.add('change');
+      });
+    });
+  });
 })();
 </script>
 </body>
