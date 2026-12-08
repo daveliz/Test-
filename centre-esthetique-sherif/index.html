@@ -23,7 +23,8 @@
   --encre:   #0C1B33;   /* texte, pied de page            */
   --cobalt:  #1446A0;   /* surface forte, liens, boutons   */
   --cobalt-fonce: #0E3478;
-  --laiton:  #D4A72C;   /* l'étoile, accents sur fond foncé */
+  --laiton:  #D4A72C;   /* l'étoile, filets, sceau          */
+  --laiton-clair: #F2C94C; /* texte laiton sur cobalt (5.4:1) */
   --mousse:  #EEF3F8;   /* fond de page                    */
   --calcium: #B9C2CC;   /* filets, texte discret sur foncé */
   --blanc:   #FFFFFF;   /* surface relevée                 */
@@ -267,6 +268,137 @@ h1, h2, h3 { margin: 0; font-weight: 800; font-stretch: var(--large); line-heigh
   .panneau__legende .court { display: inline; }
   .hero__actions .bouton { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ==========================================================
+   SECTIONS — rythme commun
+   ========================================================== */
+.section { padding-block: var(--s-10); }
+.section__titre { font-size: var(--t-48); text-wrap: balance; max-width: 18ch; }
+.section__intro { margin-top: var(--s-5); max-width: var(--mesure); color: var(--encre-70); }
+
+/* --- Pourquoi à la main : surface cobalt ------------------- */
+.pourquoi { background: var(--cobalt); color: var(--blanc); }
+.pourquoi .section__intro { color: #D5E0F3; }
+.pourquoi__tete { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: var(--s-8); align-items: end; }
+.pourquoi__tete .section__intro { margin-top: 0; }
+
+.compare { width: 100%; margin-top: var(--s-8); border-collapse: collapse; font-size: var(--t-16); }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: var(--s-5) var(--s-5) var(--s-5) 0; }
+.compare thead th {
+  font-size: var(--t-16); font-weight: 700; font-stretch: 110%;
+  padding-bottom: var(--s-4); border-bottom: 2px solid var(--blanc);
+}
+.compare thead th:nth-child(2) { color: #AFC3E6; }
+.compare thead th:nth-child(3) { color: var(--laiton-clair); }
+.compare tbody th { font-weight: 700; width: 24%; }
+.compare tbody td:nth-child(2) { color: #AFC3E6; width: 34%; }
+.compare tbody td:nth-child(3) { font-weight: 500; }
+.compare tbody tr + tr > * { border-top: 1px solid rgba(255,255,255,.22); }
+
+@media (max-width: 760px) {
+  .pourquoi__tete { grid-template-columns: 1fr; gap: var(--s-5); }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto !important; }
+  .compare tbody tr { padding-block: var(--s-5); }
+  .compare tbody tr + tr { border-top: 1px solid rgba(255,255,255,.22); }
+  .compare tbody tr + tr > * { border-top: 0; }
+  .compare tbody th, .compare tbody td { padding: 0; }
+  .compare tbody th { margin-bottom: var(--s-3); font-size: var(--t-18); }
+  .compare tbody td::before { content: attr(data-col); display: block; font-size: var(--t-14); font-weight: 700; margin-top: var(--s-2); }
+  .compare tbody td:nth-child(2)::before { color: #AFC3E6; }
+  .compare tbody td:nth-child(3)::before { color: var(--laiton-clair); }
+}
+
+/* --- Services : liste façon carte de menu ------------------ */
+.services .cadre { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); }
+.services__tete { position: sticky; top: var(--s-6); align-self: start; }
+.services__note {
+  margin-top: var(--s-6); padding: var(--s-5);
+  background: var(--blanc); border-left: 4px solid var(--laiton);
+  font-size: var(--t-16); max-width: 26rem;
+}
+.services__note a { font-weight: 700; color: var(--cobalt); }
+
+.liste-services { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--encre); }
+.service {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-3) var(--s-6);
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--calcium);
+}
+.service h3 { font-size: var(--t-24); line-height: 1.15; font-weight: 800; }
+.service p { font-size: var(--t-16); color: var(--encre-70); }
+.service .quand { margin-top: var(--s-3); color: var(--encre); font-weight: 500; }
+.service .quand b { font-weight: 700; }
+
+@media (max-width: 900px) {
+  .services .cadre { grid-template-columns: 1fr; gap: var(--s-7); }
+  .services__tete { position: static; }
+  .service { grid-template-columns: 1fr; }
+}
+
+/* --- Déroulement : vraie séquence, donc numérotée --------- */
+.deroulement { padding-top: 0; }
+.etapes {
+  list-style: none; margin: var(--s-8) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6);
+  counter-reset: etape;
+}
+.etape { counter-increment: etape; padding-top: var(--s-5); border-top: 6px solid var(--encre); position: relative; }
+.etape::before {
+  content: counter(etape);
+  display: block; margin-bottom: var(--s-4);
+  font-size: var(--t-48); font-weight: 900; font-stretch: var(--large); line-height: 1;
+  color: var(--cobalt);
+}
+.etape h3 { font-size: var(--t-21); line-height: 1.2; font-stretch: 112%; }
+.etape p { margin-top: var(--s-3); font-size: var(--t-16); color: var(--encre-70); }
+.etape a { color: var(--cobalt); font-weight: 700; }
+@media (max-width: 960px) { .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); } }
+@media (max-width: 560px) { .etapes { grid-template-columns: 1fr; } }
+
+/* --- Heures et adresse : la plaque émaillée de la porte --- */
+.visite { background: var(--encre); color: var(--blanc); padding-bottom: var(--s-9); }
+.visite .cadre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: start; }
+.visite .section__intro { color: var(--calcium); }
+
+.plaque {
+  background: var(--cobalt);
+  border-radius: var(--r-panneau);
+  padding: var(--s-7);
+  box-shadow: inset 0 0 0 2px var(--laiton), inset 0 0 0 10px var(--cobalt), inset 0 0 0 11px rgba(212,167,44,.55);
+}
+.plaque h3 { font-size: var(--t-24); display: flex; align-items: center; gap: var(--s-3); }
+.plaque h3 svg { width: 28px; height: 28px; color: var(--laiton); flex: none; }
+.horaire { width: 100%; margin-top: var(--s-5); border-collapse: collapse; font-size: var(--t-18); font-variant-numeric: tabular-nums; }
+.horaire th, .horaire td { padding: var(--s-3) 0; text-align: left; font-weight: 500; }
+.horaire td { text-align: right; }
+.horaire tr + tr > * { border-top: 1px solid rgba(255,255,255,.2); }
+.horaire tr.aujourdhui th, .horaire tr.aujourdhui td { color: var(--laiton-clair); font-weight: 700; }
+.horaire tr.aujourdhui th::after { content: " (aujourd'hui)"; font-weight: 500; }
+
+.coordonnees { margin-top: var(--s-7); display: grid; gap: var(--s-5); font-size: var(--t-18); font-style: normal; }
+.coordonnees dt { font-size: var(--t-14); color: var(--calcium); font-weight: 600; }
+.coordonnees dd { margin: var(--s-1) 0 0; }
+.coordonnees a { color: var(--blanc); text-underline-offset: 4px; }
+.coordonnees__grand { font-size: var(--t-36); font-weight: 800; font-stretch: var(--large); line-height: 1.1; text-decoration: none; }
+.coordonnees__grand:hover { text-decoration: underline; }
+.visite__actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.visite .bouton--plein { background: var(--laiton); border-color: var(--laiton); color: var(--encre); }
+.visite .bouton--plein:hover { background: var(--laiton-clair); border-color: var(--laiton-clair); }
+.visite .bouton--trait { color: var(--blanc); border-color: rgba(255,255,255,.6); }
+.visite .bouton--trait:hover { background: rgba(255,255,255,.08); }
+
+@media (max-width: 900px) {
+  .visite .cadre { grid-template-columns: 1fr; gap: var(--s-7); }
+  .plaque { padding: var(--s-6) var(--s-5); }
+}
+
+/* --- Pied de page ----------------------------------------- */
+.pied { background: var(--encre); color: var(--calcium); font-size: var(--t-14); padding-block: var(--s-6) var(--s-7); }
+.pied__interieur { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,.15); padding-top: var(--s-6); }
+.pied a { color: var(--blanc); }
+.pied .marque__nom span { color: var(--calcium); }
+.pied .marque { color: var(--blanc); }
 </style>
 </head>
 <body>
@@ -412,7 +544,193 @@ h1, h2, h3 { margin: 0; font-weight: 800; font-stretch: var(--large); line-heigh
   </div>
 </section>
 
+<!-- ======================== POURQUOI À LA MAIN ======================== -->
+<section class="section pourquoi" id="pourquoi" aria-labelledby="titre-pourquoi">
+  <div class="cadre">
+    <div class="pourquoi__tete">
+      <h2 class="section__titre" id="titre-pourquoi">Une mitaine va où une brosse ne va pas.</h2>
+      <p class="section__intro">Les rouleaux d'un tunnel traitent toutes les autos de la même façon. À la main, on suit la forme de la vôtre&nbsp;: les seuils, l'arrière des poignées, l'intérieur des jantes, là où le calcium s'accumule tout l'hiver.</p>
+    </div>
+
+    <table class="compare">
+      <caption class="saut">Comparaison entre un lave-auto automatique et le lavage à la main</caption>
+      <thead>
+        <tr>
+          <th scope="col"><span class="saut">Étape</span></th>
+          <th scope="col">Lave-auto automatique</th>
+          <th scope="col">À la main, chez le Shérif</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Ce qui touche la peinture</th>
+          <td data-col="Lave-auto automatique">Des brosses ou des bandes en rotation, les mêmes pour toutes les autos de la journée</td>
+          <td data-col="Chez le Shérif">Une mitaine propre et beaucoup de savon, rincée entre chaque section</td>
+        </tr>
+        <tr>
+          <th scope="row">Seuils et bas de portes</th>
+          <td data-col="Lave-auto automatique">Les rouleaux les atteignent mal, portes fermées</td>
+          <td data-col="Chez le Shérif">Lavés portes ouvertes, un à un</td>
+        </tr>
+        <tr>
+          <th scope="row">Jantes</th>
+          <td data-col="Lave-auto automatique">Arrosées au passage</td>
+          <td data-col="Chez le Shérif">Frottées entre les rayons, pneus compris</td>
+        </tr>
+        <tr>
+          <th scope="row">Séchage</th>
+          <td data-col="Lave-auto automatique">Soufflerie, les gouttes restantes sèchent en traces</td>
+          <td data-col="Chez le Shérif">Essuyé à la main jusqu'aux miroirs</td>
+        </tr>
+        <tr>
+          <th scope="row">Intérieur</th>
+          <td data-col="Lave-auto automatique">Aspirateur en libre-service, à faire vous-même</td>
+          <td data-col="Chez le Shérif">Aspiré, essuyé, et shampouiné si vous le demandez</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================== SERVICES ======================== -->
+<section class="section services" id="services" aria-labelledby="titre-services">
+  <div class="cadre">
+    <div class="services__tete">
+      <h2 class="section__titre" id="titre-services">Ce qu'on fait à votre auto</h2>
+      <p class="section__intro">Prenez un service seul ou combinez-les. Un lavage extérieur et intérieur, c'est ce que la plupart des clients demandent.</p>
+      <p class="services__note">Le prix dépend de la taille du véhicule et de son état. Appelez au <a href="tel:+14186220307">418 622-0307</a>&nbsp;: on vous le donne avant de commencer.</p>
+    </div>
+
+    <ul class="liste-services">
+      <li class="service">
+        <h3>Lavage extérieur à la main</h3>
+        <div>
+          <p>Prélavage pour décoller le sable et le calcium, lavage à la mitaine de haut en bas, jantes et pneus, puis séchage à la main.</p>
+          <p class="quand"><b>Bon choix</b> après une tempête, ou une fois par mois pendant l'hiver.</p>
+        </div>
+      </li>
+      <li class="service">
+        <h3>Lavage intérieur</h3>
+        <div>
+          <p>Aspirateur complet, coffre compris. Tableau de bord, console, panneaux de portières et vitres essuyés.</p>
+          <p class="quand"><b>Bon choix</b> quand les tapis sont pleins d'abrasif ou que les enfants ont mangé dans l'auto.</p>
+        </div>
+      </li>
+      <li class="service">
+        <h3>Shampoing des tapis et des sièges</h3>
+        <div>
+          <p>Extraction à l'eau chaude des tapis et des sièges en tissu pour enlever les cernes blancs de sel, les taches et les odeurs.</p>
+          <p class="quand"><b>Bon choix</b> au printemps, quand le calcium a marqué les tapis.</p>
+        </div>
+      </li>
+      <li class="service">
+        <h3>Décontamination de la peinture</h3>
+        <div>
+          <p>On retire ce que le lavage n'enlève pas&nbsp;: poussière de freins, particules de fer, sève et goudron incrustés dans le vernis.</p>
+          <p class="quand"><b>Bon choix</b> si la peinture reste rugueuse au toucher après un lavage, et toujours avant un cirage.</p>
+        </div>
+      </li>
+      <li class="service">
+        <h3>Cirage</h3>
+        <div>
+          <p>Cire appliquée et polie à la main sur une peinture propre. Elle protège le vernis et fait perler l'eau, le sel colle moins.</p>
+          <p class="quand"><b>Bon choix</b> à l'automne, avant la première neige, puis au printemps.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================== DÉROULEMENT ======================== -->
+<section class="section deroulement" id="deroulement" aria-labelledby="titre-deroulement">
+  <div class="cadre">
+    <h2 class="section__titre" id="titre-deroulement">Comment se passe votre visite</h2>
+    <ol class="etapes">
+      <li class="etape">
+        <h3>Vous appelez</h3>
+        <p>Au <a href="tel:+14186220307">418 622-0307</a>. Dites-nous le modèle de l'auto et ce que vous voulez faire&nbsp;; on vous donne une heure et un prix.</p>
+      </li>
+      <li class="etape">
+        <h3>Vous déposez l'auto</h3>
+        <p>Au 295, 64e Rue Est, dans Charlesbourg. On fait le tour du véhicule avec vous pour noter les taches et les égratignures déjà là.</p>
+      </li>
+      <li class="etape">
+        <h3>On lave à la main</h3>
+        <p>L'extérieur, l'intérieur ou les deux, selon ce qui a été convenu. Si on remarque autre chose en chemin, on vous demande avant d'y toucher.</p>
+      </li>
+      <li class="etape">
+        <h3>Vous reprenez vos clés</h3>
+        <p>On vous avise quand l'auto est prête. Vous payez sur place, une fois que vous avez vu le résultat.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================== HEURES ET ADRESSE ======================== -->
+<section class="section visite" id="heures" aria-labelledby="titre-visite">
+  <div class="cadre">
+    <div>
+      <h2 class="section__titre" id="titre-visite">Passez nous voir à Charlesbourg</h2>
+      <p class="section__intro">On est au 295, 64e Rue Est. Appelez avant de venir pour réserver votre place, surtout les fins de semaine d'hiver.</p>
+      <dl class="coordonnees">
+        <div>
+          <dt>Téléphone</dt>
+          <dd><a class="coordonnees__grand" href="tel:+14186220307">418 622-0307</a></dd>
+        </div>
+        <div>
+          <dt>Adresse</dt>
+          <dd>295, 64e Rue Est<br>Québec (Québec) G1H 1X8</dd>
+        </div>
+        <div>
+          <dt>Ailleurs en ligne</dt>
+          <dd><a href="https://www.facebook.com/61555793951650" target="_blank" rel="noopener">Notre page Facebook</a></dd>
+        </div>
+      </dl>
+      <div class="visite__actions">
+        <a class="bouton bouton--plein" href="tel:+14186220307">
+          <svg aria-hidden="true"><use href="#icone-tel"/></svg>
+          Appeler pour un rendez-vous
+        </a>
+        <a class="bouton bouton--trait" href="https://www.google.com/maps/search/?api=1&amp;query=295+64e+Rue+Est+Qu%C3%A9bec+QC+G1H+1X8" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#icone-lieu"/></svg>
+          Voir l'itinéraire
+        </a>
+      </div>
+    </div>
+
+    <div class="plaque">
+      <h3><svg aria-hidden="true"><use href="#etoile"/></svg>Heures d'ouverture</h3>
+      <table class="horaire" id="horaire">
+        <caption class="saut">Heures d'ouverture du Centre d'Esthétique du Shérif</caption>
+        <tbody>
+          <tr data-jour="1"><th scope="row">Lundi</th><td>9 h à 18 h</td></tr>
+          <tr data-jour="2"><th scope="row">Mardi</th><td>9 h à 18 h</td></tr>
+          <tr data-jour="3"><th scope="row">Mercredi</th><td>9 h à 18 h</td></tr>
+          <tr data-jour="4"><th scope="row">Jeudi</th><td>9 h à 18 h</td></tr>
+          <tr data-jour="5"><th scope="row">Vendredi</th><td>9 h à 18 h</td></tr>
+          <tr data-jour="6"><th scope="row">Samedi</th><td>9 h 30 à 16 h 30</td></tr>
+          <tr data-jour="0"><th scope="row">Dimanche</th><td>9 h 30 à 16 h 30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="pied">
+  <div class="cadre"><div class="pied__interieur">
+    <a class="marque" href="#" aria-label="Retour en haut de la page">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" fill="#1446A0"/>
+        <use href="#etoile" x="5" y="5" width="34" height="34" style="color:#D4A72C"/>
+      </svg>
+      <span class="marque__nom"><b>Shérif</b><span>Centre d'esthétique automobile</span></span>
+    </a>
+    <p>Lave-auto à la main et esthétique automobile, 295, 64e Rue Est, Charlesbourg. <a href="tel:+14186220307">418 622-0307</a></p>
+    <p>© 2026 Centre d'Esthétique du Shérif</p>
+  </div></div>
+</footer>
 
 <script>
 /* Raclette : le curseur pilote la position */
@@ -446,6 +764,13 @@ h1, h2, h3 { margin: 0; font-weight: 800; font-stretch: var(--large); line-heigh
     const demainSemaine = jour >= 0 && jour <= 4;
     el.textContent = `Fermé pour aujourd'hui, ouvre demain à ${demainSemaine ? '9 h' : '9 h 30'}`;
   }
+})();
+
+/* Ligne du jour dans l'horaire */
+(() => {
+  const jour = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' })).getDay();
+  const ligne = document.querySelector(`#horaire tr[data-jour="${jour}"]`);
+  if (ligne) ligne.classList.add('aujourdhui');
 })();
 </script>
 </body>
