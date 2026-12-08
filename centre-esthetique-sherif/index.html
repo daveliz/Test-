@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre d'Esthétique du Shérif · Lave-auto à la main à Charlesbourg</title>
+<meta name="description" content="Lave-auto à la main et esthétique automobile à Charlesbourg (Québec). Lavage intérieur et extérieur, cirage, décontamination, shampoing des tapis et des sièges. 295, 64e Rue Est · 418 622-0307.">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ==========================================================
+   TOKENS
+   ========================================================== */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  /* Couleur — insigne & émail */
+  --encre:   #0C1B33;   /* texte, pied de page            */
+  --cobalt:  #1446A0;   /* surface forte, liens, boutons   */
+  --cobalt-fonce: #0E3478;
+  --laiton:  #D4A72C;   /* l'étoile, accents sur fond foncé */
+  --mousse:  #EEF3F8;   /* fond de page                    */
+  --calcium: #B9C2CC;   /* filets, texte discret sur foncé */
+  --blanc:   #FFFFFF;   /* surface relevée                 */
+  --encre-70: #3C4A60;  /* texte secondaire sur mousse (7.9:1) */
+
+  /* Type — échelle classique (Bringhurst) 14·16·18·21·24·36·48·72 */
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-21: 1.3125rem;
+  --t-24: 1.5rem;
+  --t-36: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
+  --t-48: clamp(2.25rem, 1.5rem + 3vw, 3rem);
+  --t-72: clamp(2.5rem, 1.3rem + 4.6vw, 4.5rem);
+
+  --large:   125%;      /* voix d'enseigne */
+  --normale: 100%;
+  --etroite: 75%;       /* petites mentions */
+
+  /* Espacement — base 4 */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --s-9: 96px; --s-10: 128px;
+
+  --gouttiere: clamp(20px, 4vw, 48px);
+  --largeur: 1320px;
+  --mesure: 34rem;      /* ~65 caractères à 18 px */
+
+  /* Rayons — deux niveaux seulement, selon la hiérarchie */
+  --r-petit: 6px;      /* boutons, champs */
+  --r-panneau: 18px;   /* le panneau de carrosserie */
+}
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--mousse);
+  color: var(--encre);
+  font-family: "Archivo", "Helvetica Neue", sans-serif;
+  font-size: var(--t-18);
+  line-height: 1.55;
+  font-stretch: var(--normale);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 800; font-stretch: var(--large); line-height: 1.02; letter-spacing: -0.01em; }
+
+:focus-visible {
+  outline: 3px solid var(--laiton);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.saut {
+  position: absolute; left: var(--s-4); top: -100px;
+  background: var(--encre); color: var(--blanc);
+  padding: var(--s-3) var(--s-4); z-index: 10; text-decoration: none;
+}
+.saut:focus { top: var(--s-4); }
+
+.cadre {
+  width: 100%;
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+/* Boutons — un seul style plein, un seul style trait */
+.bouton {
+  display: inline-flex; align-items: center; gap: var(--s-3);
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: var(--r-petit);
+  font: inherit; font-size: var(--t-16); font-weight: 700; font-stretch: 110%;
+  text-decoration: none;
+  border: 2px solid var(--cobalt);
+  transition: background-color .15s, color .15s;
+}
+.bouton--plein { background: var(--cobalt); color: var(--blanc); }
+.bouton--plein:hover { background: var(--cobalt-fonce); border-color: var(--cobalt-fonce); }
+.bouton--trait { background: transparent; color: var(--cobalt); }
+.bouton--trait:hover { background: var(--blanc); }
+.bouton svg { width: 18px; height: 18px; flex: none; }
+
+/* ==========================================================
+   EN-TÊTE
+   ========================================================== */
+.entete { padding-block: var(--s-5); }
+.entete .cadre { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+
+.marque { display: flex; align-items: center; gap: var(--s-3); text-decoration: none; }
+.marque svg { width: 44px; height: 44px; flex: none; }
+.marque__nom { display: flex; flex-direction: column; line-height: 1; }
+.marque__nom b { font-size: var(--t-24); font-weight: 900; font-stretch: var(--large); letter-spacing: -0.01em; }
+.marque__nom span { font-size: var(--t-14); font-stretch: var(--etroite); color: var(--encre-70); margin-top: 3px; }
+
+.nav { display: flex; align-items: center; gap: var(--s-6); }
+.nav ul { display: flex; gap: var(--s-5); list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-size: var(--t-16); font-weight: 500; }
+.nav ul a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.nav__tel { font-weight: 700; font-size: var(--t-16); font-stretch: 110%; color: var(--cobalt); text-decoration: none; white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .nav ul { display: none; }
+}
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+.hero { padding-block: var(--s-6) var(--s-9); }
+.hero .cadre {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+  gap: var(--s-8);
+  align-items: center;
+}
+.hero h1 {
+  font-size: var(--t-72);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero__intro {
+  margin-top: var(--s-5);
+  max-width: var(--mesure);
+  font-size: var(--t-21);
+  line-height: 1.5;
+  color: var(--encre-70);
+}
+.hero__actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+.hero__faits {
+  margin: var(--s-7) 0 0; padding: var(--s-5) 0 0;
+  border-top: 2px solid var(--encre);
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-5);
+  font-size: var(--t-16);
+}
+.hero__faits dt { font-weight: 700; }
+.hero__faits dd { margin: 0; color: var(--encre-70); }
+.etat { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--encre); font-weight: 600; }
+.etat::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--calcium); }
+.etat[data-ouvert="oui"]::before { background: #1F8A4C; box-shadow: 0 0 0 3px rgba(31,138,76,.18); }
+
+/* --- Panneau de carrosserie à laver ------------------------ */
+.panneau {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--r-panneau);
+  overflow: hidden;
+  isolation: isolate;
+  --x: 58%;
+  user-select: none;
+  touch-action: pan-y;
+}
+/* La peinture : cobalt métallisé, reflet du ciel, ligne de caisse */
+.panneau__peinture {
+  position: absolute; inset: 0;
+  background:
+    /* reflet net en diagonale */
+    linear-gradient(103deg, transparent 0 41%, rgba(255,255,255,.55) 41.4%, rgba(255,255,255,.12) 44%, transparent 52%),
+    /* ligne de caisse */
+    linear-gradient(180deg, transparent 0 61.6%, rgba(0,0,0,.35) 62%, rgba(255,255,255,.28) 62.6%, transparent 63.6%),
+    /* ciel reflété dans le haut */
+    linear-gradient(180deg, #7FA7E6 0%, #2E63C4 28%, #1446A0 52%, #0B2D6E 78%, #071C47 100%);
+}
+.panneau__peinture::after { /* paillettes du métallisé */
+  content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* La croûte de calcium : plus épaisse vers le bas de porte */
+.panneau__calcium {
+  position: absolute; inset: 0;
+  -webkit-backdrop-filter: saturate(.2) brightness(1.25) contrast(.75);
+  backdrop-filter: saturate(.2) brightness(1.25) contrast(.75);
+  clip-path: inset(0 0 0 var(--x));
+}
+.panneau__calcium svg { width: 100%; height: 100%; }
+
+/* La raclette */
+.raclette {
+  position: absolute; top: 0; bottom: 0; left: var(--x);
+  width: 0; pointer-events: none; z-index: 2;
+}
+.raclette::before { /* lame */
+  content: ""; position: absolute; top: 0; bottom: 0; left: -3px; width: 6px;
+  background: var(--encre);
+  box-shadow: 4px 0 10px rgba(12,27,51,.25);
+}
+.raclette__poignee {
+  position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--laiton); border: 3px solid var(--encre);
+  display: grid; place-items: center;
+}
+.raclette__poignee svg { width: 26px; height: 26px; }
+
+.panneau input[type="range"] {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: ew-resize; z-index: 5;
+}
+.panneau:has(input:focus-visible) .raclette__poignee { outline: 3px solid var(--blanc); outline-offset: 3px; }
+
+.panneau__legende {
+  position: absolute; bottom: var(--s-4); z-index: 3;
+  font-size: var(--t-14); font-weight: 600; font-stretch: 110%;
+  padding: var(--s-1) var(--s-3); border-radius: var(--r-petit);
+}
+.panneau__legende--propre { left: var(--s-4); background: rgba(255,255,255,.92); color: var(--encre); }
+.panneau__legende--sale   { right: var(--s-4); background: var(--encre); color: var(--blanc); }
+
+/* Sceau de l'insigne posé sur le coin du panneau */
+.sceau {
+  position: absolute; top: calc(var(--s-5) * -1); left: calc(var(--s-5) * -1);
+  width: 118px; height: 118px; z-index: 4; pointer-events: none;
+}
+.hero__visuel { position: relative; }
+.hero__aide { margin-top: var(--s-3); font-size: var(--t-14); color: var(--encre-70); text-align: right; }
+
+/* Animation d'entrée unique : la raclette passe une fois */
+@keyframes passage { from { --x: 100%; } to { --x: 58%; } }
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 58%; }
+.panneau.anime { animation: passage 1.6s cubic-bezier(.6,.05,.2,1) .4s both; }
+@media (prefers-reduced-motion: reduce) { .panneau.anime { animation: none; } }
+
+@media (max-width: 960px) {
+  .hero .cadre { grid-template-columns: 1fr; gap: var(--s-7); }
+  .sceau { width: 92px; height: 92px; top: -18px; left: auto; right: -6px; }
+  .hero__aide { text-align: left; }
+}
+.panneau__legende .court { display: none; }
+@media (max-width: 520px) {
+  .panneau { aspect-ratio: 4 / 4; }
+  .panneau__legende .long { display: none; }
+  .panneau__legende .court { display: inline; }
+  .hero__actions .bouton { flex: 1 1 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- Symboles réutilisés -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Étoile de shérif à six branches, bouts arrondis -->
+    <symbol id="etoile" viewBox="0 0 100 100">
+      <path d="M50 8 L61 33 L88 29 L72 50 L88 71 L61 67 L50 92 L39 67 L12 71 L28 50 L12 29 L39 33 Z" fill="currentColor"/>
+      <circle cx="50" cy="8" r="6" fill="currentColor"/>
+      <circle cx="88" cy="29" r="6" fill="currentColor"/>
+      <circle cx="88" cy="71" r="6" fill="currentColor"/>
+      <circle cx="50" cy="92" r="6" fill="currentColor"/>
+      <circle cx="12" cy="71" r="6" fill="currentColor"/>
+      <circle cx="12" cy="29" r="6" fill="currentColor"/>
+    </symbol>
+    <symbol id="icone-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="icone-lieu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="#" aria-label="Centre d'Esthétique du Shérif, accueil">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" fill="#0C1B33"/>
+        <use href="#etoile" x="5" y="5" width="34" height="34" style="color:#D4A72C"/>
+      </svg>
+      <span class="marque__nom"><b>Shérif</b><span>Centre d'esthétique automobile</span></span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#pourquoi">Pourquoi à la main</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#deroulement">Déroulement</a></li>
+        <li><a href="#heures">Heures et adresse</a></li>
+      </ul>
+      <a class="nav__tel" href="tel:+14186220307">418 622-0307</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ======================== HERO ======================== -->
+<section class="hero" aria-labelledby="titre-hero">
+  <div class="cadre">
+    <div class="hero__texte">
+      <h1 id="titre-hero">Lavée à la main, du toit aux bas de portes.</h1>
+      <p class="hero__intro">Lave-auto à la main et esthétique automobile à Charlesbourg. Pas de brosses ni de tunnel&nbsp;: on enlève le calcium, la boue et la poussière à la mitaine, puis on s'occupe de l'intérieur jusqu'aux tapis.</p>
+      <div class="hero__actions">
+        <a class="bouton bouton--plein" href="tel:+14186220307">
+          <svg aria-hidden="true"><use href="#icone-tel"/></svg>
+          Appeler pour un rendez-vous
+        </a>
+        <a class="bouton bouton--trait" href="https://www.google.com/maps/search/?api=1&amp;query=295+64e+Rue+Est+Qu%C3%A9bec+QC+G1H+1X8" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#icone-lieu"/></svg>
+          Voir l'itinéraire
+        </a>
+      </div>
+      <dl class="hero__faits">
+        <dt>Aujourd'hui</dt>
+        <dd><span class="etat" id="etat-ouverture">Lun. au ven. 9 h à 18 h, sam. et dim. 9 h 30 à 16 h 30</span></dd>
+        <dt>Adresse</dt>
+        <dd>295, 64e Rue Est, Québec (Charlesbourg)</dd>
+      </dl>
+    </div>
+
+    <div class="hero__visuel">
+      <svg class="sceau" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="cercle-sceau" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="#0C1B33"/>
+        <circle cx="60" cy="60" r="53" fill="none" stroke="#D4A72C" stroke-width="1.5"/>
+        <text font-family="Archivo" font-size="10.5" font-weight="700" letter-spacing="1" fill="#EEF3F8" style="font-stretch:110%">
+          <textPath href="#cercle-sceau" startOffset="0" textLength="272" lengthAdjust="spacing">LAVÉ À LA MAIN ★ CHARLESBOURG ★ QUÉBEC ★</textPath>
+        </text>
+        <use href="#etoile" x="34" y="34" width="52" height="52" style="color:#D4A72C"/>
+      </svg>
+
+      <div class="panneau anime" id="panneau">
+        <div class="panneau__peinture"></div>
+        <div class="panneau__calcium" aria-hidden="true">
+          <svg viewBox="0 0 500 400" preserveAspectRatio="none">
+            <defs>
+              <filter id="croute" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.05 0.16" numOctaves="5" seed="11" result="bruit"/>
+                <feColorMatrix in="bruit" type="matrix"
+                  values="0 0 0 0 0.90
+                          0 0 0 0 0.90
+                          0 0 0 0 0.87
+                          0 0 0 3.4 -1.25" result="taches"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="grain"/>
+                <feColorMatrix in="grain" type="matrix"
+                  values="0 0 0 0 0.93
+                          0 0 0 0 0.94
+                          0 0 0 0 0.92
+                          0 0 0 3 -1.6" result="sel"/>
+                <feMerge><feMergeNode in="taches"/><feMergeNode in="sel"/></feMerge>
+              </filter>
+              <linearGradient id="voile" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9EA19E" stop-opacity=".45"/>
+                <stop offset=".5" stop-color="#B3B3AB" stop-opacity=".6"/>
+                <stop offset="1" stop-color="#D8D6CB" stop-opacity=".9"/>
+              </linearGradient>
+              <linearGradient id="bas" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".6"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+              </linearGradient>
+              <mask id="masque-bas"><rect width="500" height="400" fill="url(#bas)"/></mask>
+            </defs>
+            <!-- voile terne qui éteint la peinture -->
+            <rect width="500" height="400" fill="url(#voile)"/>
+            <!-- croûte de sel, concentrée en bas -->
+            <rect width="500" height="400" filter="url(#croute)" mask="url(#masque-bas)"/>
+            <rect width="500" height="400" filter="url(#croute)" opacity=".22"/>
+            <!-- coulisses verticales -->
+            <g stroke="#E4E5DE" stroke-linecap="round" opacity=".55">
+              <path d="M40 210 L42 400" stroke-width="3"/>
+              <path d="M118 250 L117 400" stroke-width="2"/>
+              <path d="M205 190 L207 400" stroke-width="4"/>
+              <path d="M290 240 L289 400" stroke-width="2"/>
+              <path d="M352 205 L355 400" stroke-width="3"/>
+              <path d="M430 260 L431 400" stroke-width="2"/>
+              <path d="M470 225 L468 400" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="raclette" aria-hidden="true">
+          <span class="raclette__poignee">
+            <svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="#0C1B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <span class="panneau__legende panneau__legende--propre"><span class="long">Après le Shérif</span><span class="court">Lavée</span></span>
+        <span class="panneau__legende panneau__legende--sale"><span class="long">Après un mois de calcium</span><span class="court">Avec calcium</span></span>
+        <input type="range" min="0" max="100" value="58" step="1" id="curseur"
+               aria-label="Glisser la raclette pour comparer la portière sale et la portière lavée">
+      </div>
+      <p class="hero__aide">Glissez la raclette pour laver la portière.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* Raclette : le curseur pilote la position */
+(() => {
+  const panneau = document.getElementById('panneau');
+  const curseur = document.getElementById('curseur');
+  const poser = v => { panneau.classList.remove('anime'); panneau.style.setProperty('--x', v + '%'); };
+  curseur.addEventListener('input', e => poser(e.target.value));
+  curseur.addEventListener('pointerdown', () => panneau.classList.remove('anime'), { once: true });
+})();
+
+/* Ouvert maintenant ? (heure de Québec) */
+(() => {
+  const el = document.getElementById('etat-ouverture');
+  if (!el) return;
+  const maintenant = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' }));
+  const jour = maintenant.getDay();            // 0 = dimanche
+  const min = maintenant.getHours() * 60 + maintenant.getMinutes();
+  const semaine = jour >= 1 && jour <= 5;
+  const [ouv, ferm] = semaine ? [9 * 60, 18 * 60] : [9 * 60 + 30, 16 * 60 + 30];
+  const fermeTexte = semaine ? '18 h' : '16 h 30';
+  const ouvTexte = semaine ? '9 h' : '9 h 30';
+  if (min >= ouv && min < ferm) {
+    el.dataset.ouvert = 'oui';
+    el.textContent = `Ouvert jusqu'à ${fermeTexte}`;
+  } else if (min < ouv) {
+    el.dataset.ouvert = 'non';
+    el.textContent = `Fermé pour l'instant, ouvre à ${ouvTexte}`;
+  } else {
+    el.dataset.ouvert = 'non';
+    const demainSemaine = jour >= 0 && jour <= 4;
+    el.textContent = `Fermé pour aujourd'hui, ouvre demain à ${demainSemaine ? '9 h' : '9 h 30'}`;
+  }
+})();
+</script>
+</body>
+</html>
