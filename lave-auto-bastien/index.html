@@ -5,6 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lave-Auto Bastien | Lavage extérieur libre-service à Québec</title>
 <meta name="description" content="Lave-auto libre-service intérieur au 1766, boulevard Bastien, à Québec. 5 îlots avec pistolet à pression et brosse moussante, ouvert 7 jours de 7 h à 21 h. Crédit, débit ou comptant.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" as="image" href="images/logo-lave-auto-bastien.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Lave-Auto Bastien, lavage libre-service à Québec">
+<meta property="og:description" content="5 îlots intérieurs avec pistolet à pression et brosse moussante. Ouvert 7 jours de 7 h à 21 h.">
+<meta property="og:image" content="images/facade-lave-auto-bastien.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoWash",
+  "name": "Lave-Auto Bastien",
+  "url": "https://laveautobastien.ca/",
+  "logo": "https://laveautobastien.ca/images/logo-lave-auto-bastien.png",
+  "image": "https://laveautobastien.ca/images/facade-lave-auto-bastien.webp",
+  "telephone": "+1-418-622-5284",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1766, boulevard Bastien",
+    "addressLocality": "Québec",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "07:00",
+    "closes": "21:00"
+  }],
+  "paymentAccepted": "Carte de crédit, carte de débit, argent comptant",
+  "sameAs": ["https://www.facebook.com/Laveautobastien/"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -74,7 +108,7 @@ body {
   color: var(--encre);
   background: var(--surface-0);
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--rincage); outline-offset: 3px; }
 .panneau :focus-visible, .avis :focus-visible { outline-color: var(--bleu-ciel); }
@@ -98,6 +132,8 @@ a { color: inherit; }
   font-variation-settings: "wdth" var(--large);
   letter-spacing: -0.01em;
 }
+.marque img { height: 3.25rem; width: auto; }
+@media (max-width: 720px) { .marque img { height: 2.25rem; } }
 .marque__pastille {
   width: 2.25rem; height: 2.25rem;
   border-radius: 4px;
@@ -108,10 +144,11 @@ a { color: inherit; }
 .nav { display: flex; gap: var(--e-5); font-size: var(--t-sm); font-weight: 500; }
 .nav a { text-decoration: none; padding-block: var(--e-2); }
 .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 720px) { .nav { display: none; } }
+.nav__tel { font-weight: 700; }
+@media (max-width: 720px) { .nav a:not(.nav__tel) { display: none; } }
 
 /* ---------- Hero ---------- */
-.hero { padding-block: var(--e-7) var(--e-9); }
+.hero { padding-block: var(--e-7); }
 .hero .conteneur {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -290,6 +327,17 @@ a { color: inherit; }
   *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; }
 }
 
+/* ---------- Façade ---------- */
+.facade { margin: 0 auto var(--e-7); }
+.facade img {
+  width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 60% 45%;
+  border-radius: var(--rayon-panneau);
+}
+@media (max-width: 640px) { .facade img { aspect-ratio: 4 / 3; } }
+.facade figcaption { margin-top: var(--e-3); font-size: var(--t-sm); color: var(--encre-douce); }
+.valeur__photo { margin: var(--e-6) 0 0; max-width: 26rem; }
+.valeur__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--rayon-panneau); }
+
 /* ---------- Paiement ---------- */
 .paiement { padding-block: var(--e-9); }
 .section-titre {
@@ -316,6 +364,9 @@ a { color: inherit; }
   padding: var(--e-5);
 }
 .source + .source { margin-top: var(--e-4); }
+.source { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--e-4); align-items: start; }
+.source__photo { width: 5.5rem; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+.annexe__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--rayon-panneau); margin-bottom: var(--e-4); }
 .source h3, .destination h3 {
   margin: 0;
   font-size: var(--t-md);
@@ -439,6 +490,10 @@ a { color: inherit; }
 .statut[data-etat="ferme"] .statut__voyant { background: #B8473A; }
 .adresse { font-style: normal; font-size: var(--t-md); line-height: 1.4; }
 .adresse strong { font-weight: 750; font-variation-settings: "wdth" 112; }
+.contact { margin: var(--e-4) 0 0; font-size: var(--t-md); line-height: 1.5; }
+.contact a { color: var(--bleu-bastien); font-weight: 600; text-underline-offset: 4px; }
+.pied__ligne { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); }
+.pied a { color: var(--encre); font-weight: 600; }
 .pied {
   border-top: 1px solid var(--filet);
   padding-block: var(--e-5);
@@ -452,16 +507,14 @@ a { color: inherit; }
 <header class="entete">
   <div class="conteneur">
     <a class="marque" href="#">
-      <span class="marque__pastille" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 5.5 7.4 5.5 10.6a5.5 5.5 0 0 1-11 0C6.5 10.4 9 7.2 12 3Z"/></svg>
-      </span>
-      Lave-Auto Bastien
+      <img src="images/logo-lave-auto-bastien.png" width="463" height="120" alt="Lave-Auto Bastien, accueil">
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="#passage">Votre passage</a>
       <a href="#paiement">Paiement</a>
       <a href="#avis">Avis</a>
       <a href="#heures">Heures et adresse</a>
+      <a class="nav__tel" href="tel:+14186225284">418 622-5284</a>
     </nav>
   </div>
 </header>
@@ -481,7 +534,7 @@ a { color: inherit; }
         </p>
         <div class="actions">
           <a class="bouton bouton--principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=1766+boulevard+Bastien+Qu%C3%A9bec">Obtenir l’itinéraire</a>
-          <a class="bouton bouton--secondaire" href="#passage">Voir comment ça marche</a>
+          <a class="bouton bouton--secondaire" href="tel:+14186225284">Appeler au 418 622-5284</a>
         </div>
       </div>
 
@@ -495,17 +548,17 @@ a { color: inherit; }
           <div class="ecran__numero" id="ecran-numero">1</div>
           <div>
             <p class="ecran__nom" id="ecran-nom">Prenez vos jetons</p>
-            <p class="ecran__texte" id="ecran-texte">Par carte de crédit ou de débit, vous obtenez des jetons de 2 $. En argent comptant, la machine à monnaie accepte les billets de 5, 10 et 20 $.</p>
+            <p class="ecran__texte" id="ecran-texte">Les machines à jetons acceptent la carte de débit ou de crédit et les billets de 5&nbsp;$, 10&nbsp;$ et 20&nbsp;$. Elles remettent uniquement des jetons de 2&nbsp;$.</p>
           </div>
         </div>
 
         <ul class="cycles" role="list">
           <li><button class="cycle" type="button" aria-pressed="true" data-n="1"
             data-nom="Prenez vos jetons"
-            data-texte="Par carte de crédit ou de débit, vous obtenez des jetons de 2 $. En argent comptant, la machine à monnaie accepte les billets de 5, 10 et 20 $."><span class="cycle__voyant"></span>Jetons</button></li>
+            data-texte="Les machines à jetons acceptent la carte de débit ou de crédit et les billets de 5&nbsp;$, 10&nbsp;$ et 20&nbsp;$. Elles remettent uniquement des jetons de 2&nbsp;$."><span class="cycle__voyant"></span>Jetons</button></li>
           <li><button class="cycle" type="button" aria-pressed="false" data-n="2"
             data-nom="Entrez dans un îlot"
-            data-texte="Cinq îlots fermés par des rideaux, dans un bâtiment fermé, à l’abri du vent. Vous restez au sec, même en plein mois de janvier."><span class="cycle__voyant"></span>Îlot</button></li>
+            data-texte="Cinq îlots numérotés, séparés par des rideaux bleus, dans un bâtiment fermé, à l’abri du vent. Vous restez au sec, même en plein mois de janvier."><span class="cycle__voyant"></span>Îlot</button></li>
           <li><button class="cycle" type="button" aria-pressed="false" data-n="3" data-eau
             data-nom="Pistolet à pression"
             data-texte="Commencez par le bas de caisse et les passages de roue, là où le calcium s’accumule. Gardez le jet à une trentaine de centimètres de la peinture."><span class="cycle__voyant"></span>Pistolet à pression</button></li>
@@ -523,6 +576,12 @@ a { color: inherit; }
     </div>
   </section>
 
+  <figure class="facade conteneur">
+    <img src="images/facade-lave-auto-bastien.webp" width="1440" height="870"
+      alt="Façade du Lave-Auto Bastien en hiver : bâtiment bleu et gris, enseigne « Lave auto libre service » et affiche « Ouvert 7 jours de 7 h à 21 h ».">
+    <figcaption>Entrée par la porte de gauche, sortie par la porte du centre. Les aspirateurs sont juste à côté.</figcaption>
+  </figure>
+
   <div class="drain" aria-hidden="true"></div>
 
   <section class="valeur" id="pourquoi" aria-labelledby="valeur-titre">
@@ -533,6 +592,10 @@ a { color: inherit; }
           Pas de rouleaux, pas de lavage minuté par quelqu’un d’autre.
           Vous décidez où insister et combien de temps y mettre.
         </p>
+        <figure class="valeur__photo">
+          <img src="images/ilots-de-lavage.webp" width="750" height="1000" loading="lazy"
+            alt="Intérieur du lave-auto : îlots numérotés de 1 à 5, séparés par des rideaux bleus, avec un VUS en cours de lavage.">
+        </figure>
       </div>
 
       <ul class="raisons" role="list">
@@ -559,25 +622,33 @@ a { color: inherit; }
   <section class="paiement" id="paiement" aria-labelledby="paiement-titre">
     <div class="conteneur">
       <h2 class="section-titre" id="paiement-titre">Carte ou comptant, tout mène au jeton.</h2>
-      <p class="section-intro">Trois façons de payer, une seule monnaie dans les îlots.</p>
+      <p class="section-intro">Trois façons de payer, une seule monnaie dans les îlots. Les deux machines à l’intérieur remettent uniquement des jetons.</p>
 
       <div class="circuit">
         <div class="sources">
           <div class="source">
-            <h3>Carte de crédit ou de débit</h3>
-            <p>Payez par carte et obtenez des jetons de 2 $ chacun. Un lot de jetons est offert sur demande seulement.</p>
+            <img class="source__photo" src="images/machine-jetons-carte.webp" width="600" height="800" loading="lazy"
+              alt="Machine à jetons avec terminal pour carte de débit ou de crédit et fente pour billets de 10&nbsp;$ et 20&nbsp;$.">
+            <div>
+              <h3>Carte de débit ou de crédit</h3>
+              <p>Payez au terminal de la machine «&nbsp;Change&nbsp;». Elle accepte aussi les billets de 10&nbsp;$ et 20&nbsp;$. Un lot de jetons est offert sur demande seulement.</p>
+            </div>
           </div>
           <div class="source">
+            <img class="source__photo" src="images/machine-jetons-billets.webp" width="600" height="800" loading="lazy"
+              alt="Machine à jetons aux couleurs de Lave-Auto Bastien, avec fente pour billets de 5&nbsp;$, 10&nbsp;$ et 20&nbsp;$.">
+            <div>
             <h3>Argent comptant</h3>
-            <p>La machine à monnaie échange vos billets.</p>
+            <p>La machine aux couleurs Bastien prend vos billets.</p>
             <div class="billets" aria-label="Billets acceptés : 5, 10 et 20 dollars">
-              <span class="billet">5 $</span><span class="billet">10 $</span><span class="billet">20 $</span>
+              <span class="billet">5&nbsp;$</span><span class="billet">10&nbsp;$</span><span class="billet">20&nbsp;$</span>
+            </div>
             </div>
           </div>
         </div>
         <div class="fourche" aria-hidden="true"></div>
         <div class="jeton">
-          <span class="jeton__valeur">2 $</span>
+          <span class="jeton__valeur">2&nbsp;$</span>
           <span class="jeton__nom">par jeton</span>
         </div>
         <div class="fleche" aria-hidden="true"></div>
@@ -590,6 +661,8 @@ a { color: inherit; }
 
       <div class="annexe">
         <div>
+          <img class="annexe__photo" src="images/aspirateurs-exterieurs.webp" width="1000" height="750" loading="lazy"
+            alt="Deux aspirateurs en acier inoxydable à l’extérieur, le long du bâtiment.">
           <h3>Deux aspirateurs à l’extérieur</h3>
           <p>Pour balayer l’habitacle une fois la carrosserie propre.</p>
         </div>
@@ -637,6 +710,10 @@ a { color: inherit; }
           1766, boulevard Bastien<br>
           Québec (Québec)
         </address>
+        <p class="contact">
+          <a href="tel:+14186225284">418 622-5284</a><br>
+          <a href="https://www.facebook.com/Laveautobastien/">Suivez-nous sur Facebook</a>
+        </p>
         <div class="actions">
           <a class="bouton bouton--principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=1766+boulevard+Bastien+Qu%C3%A9bec">Obtenir l’itinéraire</a>
         </div>
@@ -646,7 +723,10 @@ a { color: inherit; }
 </main>
 
 <footer class="pied">
-  <div class="conteneur">Lave-Auto Bastien, lavage extérieur et libre-service de votre véhicule.</div>
+  <div class="conteneur pied__ligne">
+    <span>Lave-Auto Bastien, lavage extérieur et libre-service de votre véhicule.</span>
+    <a href="https://www.facebook.com/Laveautobastien/">Facebook</a>
+  </div>
 </footer>
 
 <script>
