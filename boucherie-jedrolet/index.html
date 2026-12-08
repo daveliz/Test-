@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boucherie J.E. Drolet | Boucherie familiale depuis 3 générations</title>
+<meta name="description" content="Boucherie familiale de père en fils depuis trois générations. Viandes coupées sur demande, charcuteries et cuisine maison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* ============ Jetons ============ */
+:root{
+  /* Couleurs */
+  --faience:#F4F5F2;      /* carreau blanc du comptoir : surface principale */
+  --joint:#DADDD6;        /* joint de céramique : filets, bordures */
+  --sang:#6E1423;         /* sang-de-bœuf : action, tableau des coupes */
+  --bordeaux:#3B0D14;     /* texte et surfaces sombres */
+  --kraft:#C9A27E;        /* papier d'emballage : sélection, surfaces chaudes */
+  --kraft-pale:#E9DCCB;
+  --ardoise:#2F4A40;      /* tableau à la craie */
+  --craie:#EEF0EA;
+  --encre:#4E3F86;        /* encre d'estampille, réservée aux tampons */
+
+  /* Typographie : échelle 1,333 sur 18 px */
+  --f-display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-texte:"Source Serif 4", Georgia, serif;
+  --t-0:.844rem;   /* 13,5 px  notes */
+  --t-1:1.125rem;  /* 18 px    texte */
+  --t-2:1.5rem;    /* 24 px    intertitres */
+  --t-3:2rem;      /* 32 px */
+  --t-4:2.666rem;  /* 42,7 px  titres de section */
+  --t-5:3.553rem;  /* 56,9 px */
+  --t-6:clamp(4.2rem, 11vw, 9.5rem); /* enseigne */
+
+  /* Espacement : base 8 px */
+  --s-1:.5rem; --s-2:1rem; --s-3:1.5rem; --s-4:2rem;
+  --s-5:3rem;  --s-6:4.5rem; --s-7:7rem;
+
+  --mesure:62ch;
+  --gouttiere:clamp(1.25rem, 4vw, 3.5rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--faience); color:var(--bordeaux);
+  font-family:var(--f-texte); font-size:var(--t-1); line-height:1.6;
+  font-optical-sizing:auto;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--encre); outline-offset:3px}
+.visuellement-cache{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.enveloppe{max-width:84rem; margin-inline:auto; padding-inline:var(--gouttiere)}
+
+/* ============ En-tête ============ */
+.entete{border-bottom:1px solid var(--joint)}
+.entete .enveloppe{display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); padding-block:var(--s-2)}
+.marque{font-family:var(--f-display); font-weight:900; font-size:var(--t-2); letter-spacing:.02em; text-decoration:none; line-height:1}
+.nav{display:flex; gap:var(--s-3); align-items:center; font-size:var(--t-0)}
+.nav a{text-decoration:none; font-weight:600}
+.nav a:hover{text-decoration:underline; text-underline-offset:4px}
+.nav .tel{background:var(--sang); color:var(--faience); padding:.55rem 1rem; border-radius:2px}
+.nav .tel:hover{background:var(--bordeaux); text-decoration:none}
+@media (max-width:720px){ .nav a:not(.tel){display:none} }
+
+/* ============ Héros ============ */
+.heros{padding-block:var(--s-5) var(--s-6)}
+.heros-grille{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s-5) var(--s-6); align-items:end}
+.enseigne{
+  font-family:var(--f-display); font-weight:900; font-size:var(--t-6);
+  line-height:.82; letter-spacing:-.01em; text-transform:uppercase; color:var(--sang);
+  margin:0 0 var(--s-4);
+}
+.enseigne small{display:block; font-size:.34em; font-weight:700; letter-spacing:.01em; color:var(--bordeaux); line-height:1; margin-bottom:.35em}
+.proposition{font-size:var(--t-2); line-height:1.35; max-width:26ch; margin:0 0 var(--s-3)}
+.heros p.appui{max-width:44ch; margin:0 0 var(--s-4)}
+.actions{display:flex; flex-wrap:wrap; gap:var(--s-2)}
+.bouton{
+  display:inline-block; font-family:var(--f-display); font-weight:700; font-size:var(--t-2);
+  letter-spacing:.02em; line-height:1; text-decoration:none; padding:.75rem 1.25rem .8rem;
+  border:2px solid var(--sang); border-radius:2px;
+}
+.bouton.plein{background:var(--sang); color:var(--faience)}
+.bouton.plein:hover{background:var(--bordeaux); border-color:var(--bordeaux)}
+.bouton.vide{color:var(--sang)}
+.bouton.vide:hover{background:var(--kraft-pale)}
+
+/* Tableau des coupes */
+.tableau{margin:0}
+.tableau-titre{font-family:var(--f-display); font-weight:700; font-size:var(--t-3); line-height:1.1; margin:0 0 var(--s-1)}
+.tableau-aide{font-size:var(--t-0); margin:0 0 var(--s-2); color:color-mix(in srgb, var(--bordeaux) 75%, var(--faience))}
+.boeuf{width:100%; height:auto; overflow:visible}
+.boeuf .zone{fill:var(--sang); stroke:var(--faience); stroke-width:3; cursor:pointer; transition:fill .18s ease}
+.boeuf .zone:hover{fill:#86202F}
+.boeuf .zone[aria-pressed="true"]{fill:var(--kraft)}
+.boeuf .zone:focus{outline:none}
+.boeuf .zone:focus-visible{stroke:var(--encre); stroke-width:6}
+.boeuf .tete{fill:var(--bordeaux)}
+.boeuf .contour{fill:none; stroke:var(--bordeaux); stroke-width:4; stroke-linejoin:round; pointer-events:none}
+.boeuf .etiquette{font-family:var(--f-display); font-weight:700; font-size:21px; fill:var(--faience); pointer-events:none; text-anchor:middle; letter-spacing:.02em}
+.boeuf .etiquette.active{fill:var(--bordeaux)}
+.boeuf .coupe-trait{fill:none; stroke:var(--faience); stroke-width:3; pointer-events:none}
+
+.fiche{
+  display:grid; grid-template-columns:auto 1fr; gap:var(--s-1) var(--s-3);
+  border-top:3px solid var(--bordeaux); padding-top:var(--s-2); margin-top:var(--s-2);
+  min-height:10.5rem;
+}
+.fiche h3{grid-column:1/-1; font-family:var(--f-display); font-weight:900; font-size:var(--t-4); line-height:1; margin:0 0 var(--s-1); color:var(--sang)}
+.fiche dt{font-family:var(--f-display); font-weight:700; font-size:var(--t-1); letter-spacing:.02em; padding-top:.1rem}
+.fiche dd{margin:0; max-width:48ch}
+
+@media (max-width:960px){
+  .heros-grille{grid-template-columns:1fr; align-items:start}
+  .proposition{max-width:28ch}
+}
+@media (max-width:520px){
+  .boeuf .etiquette{font-size:23px}
+  .fiche{grid-template-columns:1fr}
+  .fiche dt{padding-top:var(--s-1)}
+}
+
+/* Moment d'entrée : les traits de coupe se tracent un à un */
+@media (prefers-reduced-motion:no-preference){
+  .boeuf .coupe-trait{stroke-dasharray:400; stroke-dashoffset:400; animation:trancher .55s cubic-bezier(.6,0,.3,1) forwards}
+  .boeuf .coupe-trait:nth-child(2){animation-delay:.12s}
+  .boeuf .coupe-trait:nth-child(3){animation-delay:.24s}
+  .boeuf .coupe-trait:nth-child(4){animation-delay:.36s}
+  .boeuf .coupe-trait:nth-child(5){animation-delay:.48s}
+  .boeuf .coupe-trait:nth-child(6){animation-delay:.60s}
+  .boeuf .coupe-trait:nth-child(7){animation-delay:.72s}
+  .boeuf .coupe-trait:nth-child(8){animation-delay:.84s}
+  .boeuf .coupe-trait:nth-child(9){animation-delay:.96s}
+  .boeuf .etiquette{opacity:0; animation:paraitre .4s ease 1.2s forwards}
+}
+@keyframes trancher{to{stroke-dashoffset:0}}
+@keyframes paraitre{to{opacity:1}}
+
+/* ============ Sections communes ============ */
+.section{padding-block:var(--s-7)}
+.section-titre{font-family:var(--f-display); font-weight:900; font-size:var(--t-5); line-height:.95; margin:0 0 var(--s-3); text-transform:uppercase}
+.chapeau{max-width:var(--mesure); margin:0 0 var(--s-5); font-size:var(--t-1)}
+
+/* ============ La famille ============ */
+.famille{background:var(--bordeaux); color:var(--kraft-pale)}
+.famille .section-titre{color:var(--faience)}
+.famille-grille{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s-6)}
+.lignee{list-style:none; margin:0; padding:0; border-left:3px solid var(--kraft)}
+.lignee li{position:relative; padding:0 0 var(--s-5) var(--s-4)}
+.lignee li:last-child{padding-bottom:0}
+.lignee li::before{content:""; position:absolute; left:-10px; top:.55rem; width:17px; height:17px; background:var(--bordeaux); border:3px solid var(--kraft); border-radius:50%}
+.lignee li:last-child::before{background:var(--kraft)}
+.rang{font-family:var(--f-display); font-weight:900; font-size:var(--t-4); line-height:1; color:var(--kraft); display:block; margin-bottom:var(--s-1)}
+.lignee h3{font-family:var(--f-display); font-weight:700; font-size:var(--t-2); color:var(--faience); margin:0 0 var(--s-1); letter-spacing:.01em}
+.lignee p{margin:0; max-width:52ch}
+.estampille{
+  display:inline-grid; place-items:center; width:11rem; aspect-ratio:1; margin-top:var(--s-5);
+  border:3px solid #8E80C8; border-radius:50%; color:#8E80C8; text-align:center;
+  font-family:var(--f-display); font-weight:700; font-size:var(--t-2); line-height:1.05;
+  transform:rotate(-9deg); outline:1px solid #8E80C8; outline-offset:-10px;
+}
+.estampille strong{display:block; font-size:var(--t-5); font-weight:900; line-height:.9}
+
+/* ============ Au comptoir : l'ardoise ============ */
+.ardoise{
+  background:var(--ardoise); color:var(--craie); border:14px solid #6B4A33;
+  border-radius:4px; padding:var(--s-5) var(--gouttiere); 
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.ardoise-colonnes{display:grid; grid-template-columns:repeat(auto-fit, minmax(17rem,1fr)); gap:var(--s-5) var(--s-6)}
+.ardoise h3{font-family:var(--f-display); font-weight:900; font-size:var(--t-4); line-height:1; margin:0 0 var(--s-3); color:var(--faience); border-bottom:2px dashed rgba(238,240,234,.35); padding-bottom:var(--s-1)}
+.ardoise dl{margin:0}
+.ardoise .ligne{display:flex; align-items:baseline; gap:.5rem; margin-top:var(--s-2)}
+.ardoise dt{font-family:var(--f-display); font-weight:700; font-size:var(--t-2); line-height:1.1; white-space:nowrap}
+.ardoise .ligne::after{content:""; order:1; flex:1; border-bottom:2px dotted rgba(238,240,234,.4); min-width:1.5rem; transform:translateY(-.3rem)}
+.ardoise dd{margin:.15rem 0 0; font-size:var(--t-0); line-height:1.45; color:rgba(238,240,234,.82); max-width:40ch}
+.ardoise .note{margin:var(--s-5) 0 0; font-style:italic; color:rgba(238,240,234,.82); max-width:var(--mesure)}
+
+/* ============ Commander ============ */
+.commander{background:var(--kraft-pale)}
+.etapes{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s-4); counter-reset:etape}
+.etapes li{counter-increment:etape; border-top:3px solid var(--sang); padding-top:var(--s-3)}
+.etapes li::before{content:counter(etape); font-family:var(--f-display); font-weight:900; font-size:var(--t-5); line-height:1; color:var(--sang); display:block; margin-bottom:var(--s-1)}
+.etapes h3{font-family:var(--f-display); font-weight:700; font-size:var(--t-3); line-height:1.05; margin:0 0 var(--s-1)}
+.etapes p{margin:0; max-width:36ch}
+.rappel{margin-top:var(--s-6); display:flex; flex-wrap:wrap; gap:var(--s-3) var(--s-5); align-items:center; border:2px solid var(--sang); padding:var(--s-4); border-radius:2px; background:var(--faience)}
+.rappel p{margin:0; flex:1 1 28rem; max-width:var(--mesure)}
+.rappel strong{font-family:var(--f-display); font-size:var(--t-3); display:block; line-height:1.1; margin-bottom:.25rem; color:var(--sang)}
+
+/* ============ Visite ============ */
+.visite-grille{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--s-6)}
+.heures{width:100%; border-collapse:collapse; font-size:var(--t-1)}
+.heures th,.heures td{padding:.7rem 0; border-bottom:1px solid var(--joint); text-align:left; font-weight:400}
+.heures th{font-family:var(--f-display); font-weight:700; font-size:var(--t-2); letter-spacing:.01em}
+.heures td{text-align:right; font-variant-numeric:tabular-nums}
+.heures tr.ferme td{color:color-mix(in srgb, var(--bordeaux) 60%, var(--faience))}
+.coordonnees address{font-style:normal; font-size:var(--t-2); line-height:1.35; margin-bottom:var(--s-3)}
+.coordonnees .grand-tel{font-family:var(--f-display); font-weight:900; font-size:var(--t-5); line-height:1; color:var(--sang); text-decoration:none; display:inline-block; margin-bottom:var(--s-3)}
+.coordonnees .grand-tel:hover{text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px}
+.a-confirmer{text-decoration:underline dashed var(--encre); text-underline-offset:4px}
+
+/* ============ Pied de page ============ */
+.pied{background:var(--sang); color:var(--kraft-pale); padding-block:var(--s-5); font-size:var(--t-0)}
+.pied .enveloppe{display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-3); align-items:baseline}
+.pied .marque{color:var(--faience); font-size:var(--t-3)}
+.pied p{margin:0}
+
+@media (max-width:860px){
+  .famille-grille,.visite-grille{grid-template-columns:1fr; gap:var(--s-5)}
+  .etapes{grid-template-columns:1fr}
+  .section{padding-block:var(--s-6)}
+  .section-titre{font-size:var(--t-4)}
+  .ardoise{border-width:10px}
+  .ardoise dt{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque" href="#">J.E. Drolet</a>
+    <nav class="nav" aria-label="Principale">
+      <a href="#famille">La famille</a>
+      <a href="#comptoir">Au comptoir</a>
+      <a href="#commander">Commander</a>
+      <a href="#visite">Heures et adresse</a>
+      <!-- À CONFIRMER : numéro tiré d'un annuaire d'entreprises -->
+      <a class="tel" href="tel:+14188420221">418 842-0221</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HÉROS ============ -->
+<section class="heros" aria-labelledby="titre-heros">
+  <div class="enveloppe heros-grille">
+    <div>
+      <h1 class="enseigne" id="titre-heros"><small>Boucherie</small>J.E. Drolet</h1>
+      <p class="proposition">De père en fils depuis trois générations, derrière le même comptoir.</p>
+      <p class="appui">Des viandes de qualité coupées à votre demande, des charcuteries faites ici et une cuisine maison prête à réchauffer. Dites-nous ce que vous cuisinez&nbsp;: on choisit la pièce avec vous.</p>
+      <div class="actions">
+        <a class="bouton plein" href="#commander">Commander pour la fin de semaine</a>
+        <a class="bouton vide" href="#comptoir">Voir le comptoir</a>
+      </div>
+    </div>
+
+    <figure class="tableau">
+      <h2 class="tableau-titre" id="titre-tableau">Quelle pièce pour ce soir&nbsp;?</h2>
+      <p class="tableau-aide" id="aide-tableau">Touchez une partie du bœuf pour savoir comment la cuisiner et quoi demander au comptoir.</p>
+
+      <svg class="boeuf" viewBox="0 0 800 470" role="group" aria-labelledby="titre-tableau" aria-describedby="aide-tableau">
+        <defs>
+          <clipPath id="silhouette">
+            <path id="trace-boeuf" d="M60 148 L96 108 L122 92 L142 98 L176 120 L232 98 L302 86 L420 90 L540 93 L640 98 L700 108 L716 118 L723 140 L729 250 L738 292 L726 295 L715 252 L709 175 L712 232 L701 300 L691 332 L682 400 L688 444 L654 444 L655 402 L648 342 L620 322 L560 332 L470 337 L380 332 L300 326 L272 342 L264 444 L230 444 L231 402 L224 342 L190 322 L168 282 L150 242 L120 232 L90 217 L55 202 L42 180 Z"/>
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#silhouette)">
+          <polygon class="tete" points="0,0 165,0 152,470 0,470"/>
+          <polygon class="zone" data-coupe="cou"       points="165,0 240,0 230,262 160,250" />
+          <polygon class="zone" data-coupe="palette"   points="240,0 365,0 360,240 230,262" />
+          <polygon class="zone" data-coupe="cotes"     points="365,0 455,0 455,230 360,240" />
+          <polygon class="zone" data-coupe="longe"     points="455,0 565,0 560,235 455,230" />
+          <polygon class="zone" data-coupe="surlonge"  points="565,0 650,0 640,250 560,235" />
+          <polygon class="zone" data-coupe="ronde"     points="650,0 800,0 800,385 630,385 640,250" />
+          <polygon class="zone" data-coupe="poitrine"  points="160,250 230,262 360,240 382,342 150,342" />
+          <polygon class="zone" data-coupe="flanc"     points="360,240 455,230 560,235 640,250 630,385 382,342" />
+          <polygon class="zone" data-coupe="jarret"    points="150,342 382,342 400,470 150,470" />
+          <polygon class="zone" data-coupe="jarret"    points="600,385 800,385 800,470 600,470" />
+
+          <g aria-hidden="true">
+            <path class="coupe-trait" d="M165 0 L160 250"/>
+            <path class="coupe-trait" d="M240 0 L230 262"/>
+            <path class="coupe-trait" d="M365 0 L360 240"/>
+            <path class="coupe-trait" d="M455 0 L455 230"/>
+            <path class="coupe-trait" d="M565 0 L560 235"/>
+            <path class="coupe-trait" d="M650 0 L640 250 L630 385"/>
+            <path class="coupe-trait" d="M160 250 L230 262 L360 240 L455 230 L560 235 L640 250"/>
+            <path class="coupe-trait" d="M150 342 L382 342 L630 385"/>
+            <path class="coupe-trait" d="M360 240 L382 342"/>
+          </g>
+        </g>
+        <use href="#trace-boeuf" class="contour"/>
+        <g aria-hidden="true">
+          <path class="tete" d="M128 94 C124 70 138 56 156 52 C146 64 142 78 146 96 Z"/>
+          <path class="tete" d="M150 104 L196 90 L184 112 L160 118 Z"/>
+          <circle cx="106" cy="138" r="5" fill="#F4F5F2"/>
+        </g>
+
+        <g aria-hidden="true">
+          <text class="etiquette" data-pour="cou" x="198" y="190">Cou</text>
+          <text class="etiquette" data-pour="palette" x="298" y="180">Palette</text>
+          <text class="etiquette" data-pour="cotes" x="408" y="170">Côtes</text>
+          <text class="etiquette" data-pour="longe" x="508" y="170">Longe</text>
+          <text class="etiquette" data-pour="surlonge" x="603" y="180">Surlonge</text>
+          <text class="etiquette" data-pour="ronde" x="680" y="240">Ronde</text>
+          <text class="etiquette" data-pour="poitrine" x="272" y="306">Poitrine</text>
+          <text class="etiquette" data-pour="flanc" x="500" y="300">Flanc</text>
+          <text class="etiquette" data-pour="jarret" x="0" y="0" transform="translate(255 398) rotate(-90)">Jarret</text>
+        </g>
+      </svg>
+
+      <div class="fiche" id="fiche" aria-live="polite">
+        <h3 id="fiche-nom">Côtes</h3>
+        <dt>Cuisson</dt><dd id="fiche-cuisson">Grill ou poêle très chaude, puis repos. Le rôti de côtes va au four à basse température.</dd>
+        <dt>Au comptoir</dt><dd id="fiche-demander">Entrecôte, côte de bœuf avec l'os, rôti de côtes. Dites-nous l'épaisseur&nbsp;: on coupe devant vous.</dd>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ LA FAMILLE ============ -->
+<section class="section famille" id="famille" aria-labelledby="titre-famille">
+  <div class="enveloppe famille-grille">
+    <div>
+      <h2 class="section-titre" id="titre-famille">Le même comptoir, trois paires de mains</h2>
+      <p class="chapeau">Chez Drolet, le métier ne s'apprend pas dans un livre. Il passe d'une génération à l'autre, au comptoir, un couteau à la fois&nbsp;: choisir la bête, la laisser reposer comme il faut, la couper pour ce que le client veut en faire.</p>
+      <div class="estampille" aria-hidden="true"><span><strong>3</strong>générations</span></div>
+    </div>
+    <ol class="lignee">
+      <li>
+        <span class="rang">1<sup>re</sup> génération</span>
+        <h3>Le grand-père, J.E. Drolet</h3>
+        <p>Il ouvre la boucherie et pose la règle qui tient encore&nbsp;: on ne vend que ce qu'on servirait à sa propre table.</p>
+      </li>
+      <li>
+        <span class="rang">2<sup>e</sup> génération</span>
+        <h3>Le père</h3>
+        <p>Il reprend le comptoir et garde les recettes de la maison&nbsp;: les mêmes saucisses, les mêmes cretons, la même tourtière que les clients réclament.</p>
+      </li>
+      <li>
+        <span class="rang">3<sup>e</sup> génération</span>
+        <h3>Le fils, aujourd'hui</h3>
+        <p>C'est lui qui vous accueille. Il coupe sur demande, vous conseille la cuisson et prépare vos commandes comme on les a toujours préparées.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ AU COMPTOIR ============ -->
+<section class="section" id="comptoir" aria-labelledby="titre-comptoir">
+  <div class="enveloppe">
+    <h2 class="section-titre" id="titre-comptoir">Au comptoir cette semaine</h2>
+    <p class="chapeau">Le comptoir change avec les arrivages et les saisons. Si vous ne voyez pas ce que vous cherchez, demandez&nbsp;: on le coupe ou on le prépare pour vous.</p>
+
+    <!-- À CONFIRMER : sélection type d'une boucherie québécoise, à ajuster à l'offre réelle -->
+    <div class="ardoise">
+      <div class="ardoise-colonnes">
+        <div>
+          <h3>Viandes</h3>
+          <dl>
+            <div class="ligne"><dt>Bœuf</dt></div><dd>Steaks coupés à l'épaisseur voulue, rôtis ficelés, viande hachée moulue chaque matin.</dd>
+            <div class="ligne"><dt>Porc</dt></div><dd>Côtelettes, filets, épaule pour l'effiloché, côtes levées.</dd>
+            <div class="ligne"><dt>Veau</dt></div><dd>Escalopes minces, osso buco, côtelettes.</dd>
+            <div class="ligne"><dt>Volaille</dt></div><dd>Poulets entiers, poitrines, cuisses. Dindes pour les Fêtes, sur commande.</dd>
+            <div class="ligne"><dt>Agneau</dt></div><dd>Gigot et carré, sur commande.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Charcuteries</h3>
+          <dl>
+            <div class="ligne"><dt>Saucisses maison</dt></div><dd>Recettes de la famille, saveurs qui changent avec la saison.</dd>
+            <div class="ligne"><dt>Cretons</dt></div><dd>À l'ancienne, pour les rôties du matin.</dd>
+            <div class="ligne"><dt>Tête fromagée</dt></div><dd>Comme on la faisait chez nos grands-parents.</dd>
+            <div class="ligne"><dt>Jambon et bacon</dt></div><dd>Jambon cuit tranché au comptoir, bacon fumé en tranches épaisses.</dd>
+            <div class="ligne"><dt>Pâtés et terrines</dt></div><dd>Pour le lunch ou l'apéro.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Cuisine maison</h3>
+          <dl>
+            <div class="ligne"><dt>Tourtière</dt></div><dd>Pâte maison et viande de notre comptoir. Prête à cuire ou cuite.</dd>
+            <div class="ligne"><dt>Pâté chinois</dt></div><dd>Format famille, à réchauffer au four.</dd>
+            <div class="ligne"><dt>Sauce à spaghetti</dt></div><dd>Mijotée longtemps, vendue en pot ou congelée.</dd>
+            <div class="ligne"><dt>Pâtés au poulet</dt></div><dd>Individuels ou format familial.</dd>
+            <div class="ligne"><dt>Soupes et bouillons</dt></div><dd>Faits avec nos os et nos jarrets.</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="note">Les plats maison se gardent au congélateur. Demandez-nous les instructions de réchauffage&nbsp;: elles sont aussi écrites sur chaque emballage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMANDER ============ -->
+<section class="section commander" id="commander" aria-labelledby="titre-commander">
+  <div class="enveloppe">
+    <h2 class="section-titre" id="titre-commander">Commander à l'avance</h2>
+    <p class="chapeau">Pour un souper, un BBQ ou une grosse fin de semaine, appelez-nous la veille. Votre commande vous attend, coupée et emballée.</p>
+    <ol class="etapes">
+      <li>
+        <h3>Appelez-nous</h3>
+        <p>Dites-nous ce que vous cuisinez, pour combien de personnes et pour quand. On vous suggère la bonne pièce et la bonne quantité.</p>
+      </li>
+      <li>
+        <h3>On prépare</h3>
+        <p>On coupe, on ficelle, on marine si vous le voulez, puis on emballe le tout dans le papier de boucher, à votre nom.</p>
+      </li>
+      <li>
+        <h3>Vous passez la chercher</h3>
+        <p>Donnez votre nom au comptoir. Pas d'attente, et on peut vous rappeler la cuisson en vous la remettant.</p>
+      </li>
+    </ol>
+    <div class="rappel">
+      <p><strong>Pour les Fêtes, commandez tôt</strong>Tourtières, dindes et rôtis partent vite en décembre. Réservez dès novembre pour être certain de les avoir.</p>
+      <a class="bouton plein" href="tel:+14188420221">Appeler le 418 842-0221</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HEURES ET ADRESSE ============ -->
+<section class="section" id="visite" aria-labelledby="titre-visite">
+  <div class="enveloppe visite-grille">
+    <div class="coordonnees">
+      <h2 class="section-titre" id="titre-visite">Passez nous voir</h2>
+      <!-- À CONFIRMER : adresse réelle de la boutique -->
+      <address><span class="a-confirmer">Adresse de la boutique à confirmer</span><br>Québec (Québec)</address>
+      <a class="grand-tel" href="tel:+14188420221">418 842-0221</a>
+      <p>On répond au téléphone pendant les heures d'ouverture. Laissez un message en dehors de ces heures&nbsp;: on vous rappelle à l'ouverture.</p>
+    </div>
+    <div>
+      <!-- À CONFIRMER : heures d'ouverture réelles -->
+      <table class="heures">
+        <caption class="visuellement-cache">Heures d'ouverture</caption>
+        <tbody>
+          <tr class="ferme"><th scope="row">Lundi</th><td>Fermé</td></tr>
+          <tr><th scope="row">Mardi</th><td>9 h à 18 h</td></tr>
+          <tr><th scope="row">Mercredi</th><td>9 h à 18 h</td></tr>
+          <tr><th scope="row">Jeudi</th><td>9 h à 20 h</td></tr>
+          <tr><th scope="row">Vendredi</th><td>9 h à 20 h</td></tr>
+          <tr><th scope="row">Samedi</th><td>8 h à 17 h</td></tr>
+          <tr><th scope="row">Dimanche</th><td>9 h à 16 h</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="enveloppe">
+    <a class="marque" href="#">J.E. Drolet</a>
+    <p>Boucherie familiale de père en fils depuis trois générations.</p>
+    <p><a href="tel:+14188420221">418 842-0221</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const coupes = {
+    cou:      {nom:"Cou",       cuisson:"Longue cuisson à feu doux : bouilli, ragoût, braisé.", demander:"Bœuf à bouillir, viande hachée mi-maigre, os à bouillon."},
+    palette:  {nom:"Palette",   cuisson:"Braisée au four ou à la mijoteuse, trois heures et plus.", demander:"Rôti de palette, cubes à ragoût, bœuf à braiser. Pour le pot-au-feu, prenez-en une belle pièce."},
+    cotes:    {nom:"Côtes",     cuisson:"Grill ou poêle très chaude, puis repos. Le rôti de côtes va au four à basse température.", demander:"Entrecôte, côte de bœuf avec l'os, rôti de côtes. Dites-nous l'épaisseur : on coupe devant vous."},
+    longe:    {nom:"Longe",     cuisson:"Saisie rapide et cuisson saignante à mi-saignante.", demander:"Contre-filet, filet mignon, T-bone, porterhouse."},
+    surlonge: {nom:"Surlonge",  cuisson:"Grill, brochettes ou rôti au four. Tranchez mince contre le grain.", demander:"Steak de surlonge, pointe de surlonge, cubes à brochettes."},
+    ronde:    {nom:"Ronde",     cuisson:"Rôti cuit rosé et tranché mince, ou cru pour le tartare.", demander:"Intérieur de ronde, rôti de croupe, bœuf à fondue chinoise, tartare préparé sur demande."},
+    poitrine: {nom:"Poitrine",  cuisson:"Fumée, braisée ou en saumure, à très basse température.", demander:"Pointe de poitrine pour le fumoir ou la viande fumée maison."},
+    flanc:    {nom:"Flanc",     cuisson:"Marinée, saisie vite, tranchée mince contre le grain.", demander:"Bavette, onglet, steak de flanc."},
+    jarret:   {nom:"Jarret",    cuisson:"Mijoté longtemps : la moelle donne le corps à la sauce.", demander:"Osso buco coupé en rondelles, jarret pour la soupe."}
+  };
+  const zones = [...document.querySelectorAll('.boeuf .zone')];
+  const etiquettes = [...document.querySelectorAll('.boeuf .etiquette')];
+  const nom = document.getElementById('fiche-nom');
+  const cuisson = document.getElementById('fiche-cuisson');
+  const demander = document.getElementById('fiche-demander');
+
+  function choisir(cle){
+    const c = coupes[cle];
+    nom.textContent = c.nom; cuisson.textContent = c.cuisson; demander.textContent = c.demander;
+    zones.forEach(z => z.setAttribute('aria-pressed', z.dataset.coupe === cle));
+    etiquettes.forEach(t => t.classList.toggle('active', t.dataset.pour === cle));
+  }
+  zones.forEach(z => {
+    const c = coupes[z.dataset.coupe];
+    z.setAttribute('role','button');
+    z.setAttribute('tabindex','0');
+    z.setAttribute('aria-label', c.nom);
+    z.addEventListener('click', () => choisir(z.dataset.coupe));
+    z.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); choisir(z.dataset.coupe); } });
+  });
+  // Le deuxième jarret ne reçoit pas le focus : une seule entrée par coupe au clavier.
+  zones.filter(z => z.dataset.coupe==='jarret').slice(1).forEach(z => z.setAttribute('tabindex','-1'));
+  choisir('cotes');
+})();
+</script>
+</body>
+</html>
