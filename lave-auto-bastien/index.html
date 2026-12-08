@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lave Auto Bastien | Lavage extérieur libre-service à Québec</title>
+<meta name="description" content="Lave-auto libre-service au 1766, boulevard Bastien, à Québec. Lavage extérieur haute pression, brosse moussante et cire, avec le propriétaire sur place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Jetons — Lave Auto Bastien
+   Direction : signalétique de baie de lavage.
+   ========================================================= */
+:root {
+  /* Couleur */
+  --beton:        #DDE2E4;  /* fond principal, béton mouillé */
+  --vapeur:       #F5F7F7;  /* surface claire, élevée */
+  --encre:        #14232F;  /* texte, panneau de commande */
+  --encre-douce:  #44535E;  /* texte secondaire sur clair */
+  --jaune-baie:   #F3C42F;  /* repères, action principale */
+  --rincage:      #2C78AE;  /* eau, liens */
+  --mousse:       #E7A3C1;  /* brosse moussante uniquement */
+  --filet:        #B7C0C5;  /* filets sur béton */
+
+  /* Surfaces (contraste croissant) */
+  --surface-0: var(--beton);
+  --surface-1: var(--vapeur);
+  --surface-2: var(--encre);       /* inversée */
+  --sur-encre: #E9EEF0;            /* texte sur surface-2 */
+  --sur-encre-doux: #9FB0BB;
+
+  /* Typographie : une famille, l'axe de largeur fait le travail */
+  --famille: "Archivo", "Helvetica Neue", Helvetica, sans-serif;
+  --t-xs:   0.8125rem;  /* 13 */
+  --t-sm:   0.9375rem;  /* 15 */
+  --t-base: 1.0625rem;  /* 17 */
+  --t-md:   1.3125rem;  /* 21 */
+  --t-lg:   1.75rem;    /* 28 */
+  --t-xl:   2.5rem;     /* 40 */
+  --t-2xl:  3.5rem;     /* 56 */
+  --t-hero: clamp(3.25rem, 2rem + 6.2vw, 8rem);
+  --lh-serre: 0.92;
+  --lh-titre: 1.1;
+  --lh-texte: 1.55;
+  --large: 125;  /* largeur d'enseigne */
+  --normal: 100;
+  --etroit: 75;
+
+  /* Espacement (base 4) */
+  --e-1: 0.25rem;  --e-2: 0.5rem;   --e-3: 0.75rem;  --e-4: 1rem;
+  --e-5: 1.5rem;   --e-6: 2rem;     --e-7: 3rem;     --e-8: 4rem;
+  --e-9: 6rem;     --e-10: 8rem;
+
+  /* Mise en page */
+  --gouttiere: clamp(1.25rem, 4vw, 3rem);
+  --largeur-max: 78rem;
+  --mesure: 34em;
+  --rayon-panneau: 6px;   /* panneaux d'équipement : presque droits */
+  --rayon-bouton: 999px;  /* boutons-poussoirs du panneau */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--famille);
+  font-size: var(--t-base);
+  line-height: var(--lh-texte);
+  font-variation-settings: "wdth" var(--normal);
+  color: var(--encre);
+  background: var(--surface-0);
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--rincage); outline-offset: 3px; }
+.panneau :focus-visible { outline-color: var(--jaune-baie); }
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- En-tête ---------- */
+.entete { padding-block: var(--e-5); }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: var(--e-5); }
+.marque {
+  display: flex; align-items: center; gap: var(--e-3);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: var(--t-md);
+  font-variation-settings: "wdth" var(--large);
+  letter-spacing: -0.01em;
+}
+.marque__pastille {
+  width: 2.25rem; height: 2.25rem;
+  border-radius: 4px;
+  background: var(--jaune-baie);
+  display: grid; place-items: center;
+}
+.marque__pastille svg { width: 1.25rem; height: 1.25rem; }
+.nav { display: flex; gap: var(--e-5); font-size: var(--t-sm); font-weight: 500; }
+.nav a { text-decoration: none; padding-block: var(--e-2); }
+.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) { .nav { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: var(--e-7) var(--e-9); }
+.hero .conteneur {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-areas: "titre titre" "texte panneau";
+  column-gap: var(--e-8);
+  row-gap: var(--e-6);
+  align-items: start;
+}
+.hero__entete { grid-area: titre; }
+.hero__texte { grid-area: texte; }
+.hero .panneau { grid-area: panneau; }
+@media (max-width: 960px) {
+  .hero .conteneur { grid-template-columns: 1fr; grid-template-areas: "titre" "texte" "panneau"; row-gap: var(--e-6); }
+}
+.hero__lieu {
+  margin: 0 0 var(--e-5);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--encre-douce);
+}
+.hero__titre {
+  margin: 0;
+  font-size: var(--t-hero);
+  line-height: var(--lh-serre);
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--large);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hero__chapeau {
+  margin: 0;
+  max-width: var(--mesure);
+  font-size: var(--t-md);
+  line-height: 1.45;
+}
+.actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-6); }
+.bouton {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 3.25rem;
+  padding: 0 var(--e-5);
+  border-radius: var(--rayon-bouton);
+  font: inherit; font-weight: 700; font-size: var(--t-base);
+  text-decoration: none;
+  border: 2px solid var(--encre);
+  cursor: pointer;
+}
+.bouton--principal { background: var(--jaune-baie); border-color: var(--jaune-baie); color: var(--encre); }
+.bouton--principal:hover { background: #E5B41C; border-color: #E5B41C; }
+.bouton--secondaire { background: transparent; color: var(--encre); }
+.bouton--secondaire:hover { background: var(--encre); color: var(--sur-encre); }
+
+/* ---------- Panneau de commande (élément signature) ---------- */
+.panneau {
+  background: var(--surface-2);
+  color: var(--sur-encre);
+  border-radius: var(--rayon-panneau);
+  padding: var(--e-5);
+  box-shadow: inset 0 0 0 1px #24384A, 0 24px 48px -28px rgba(20, 35, 47, 0.55);
+}
+.panneau__tete {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: var(--e-4);
+  padding-bottom: var(--e-4);
+  border-bottom: 1px solid #2A3E4F;
+}
+.panneau__titre { margin: 0; font-size: var(--t-sm); font-weight: 600; color: var(--sur-encre-doux); }
+.panneau__aide { margin: 0; font-size: var(--t-xs); color: var(--sur-encre-doux); }
+
+.ecran {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e-5);
+  align-items: start;
+  padding-block: var(--e-5);
+  min-height: 9.5rem;
+}
+.ecran__numero {
+  font-size: 6.5rem;
+  line-height: 0.8;
+  font-weight: 900;
+  font-variation-settings: "wdth" var(--etroit);
+  color: var(--jaune-baie);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.1ch;
+}
+.ecran__nom {
+  margin: 0;
+  font-size: var(--t-lg);
+  line-height: var(--lh-titre);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--large);
+  letter-spacing: -0.015em;
+}
+.ecran__texte { margin: var(--e-2) 0 0; font-size: var(--t-sm); color: #C3D0D8; max-width: 30em; }
+
+.cycles {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-2);
+}
+@media (max-width: 420px) { .cycles { grid-template-columns: repeat(2, 1fr); } }
+.cycle {
+  width: 100%;
+  display: flex; align-items: center; gap: var(--e-2);
+  min-height: 3rem;
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--rayon-panneau);
+  border: 1px solid #2E4456;
+  background: #1A2D3B;
+  color: var(--sur-encre);
+  font: inherit; font-size: var(--t-xs); font-weight: 600; line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.cycle:hover { border-color: #4B6478; }
+.cycle__voyant {
+  flex: none;
+  width: 0.625rem; height: 0.625rem; border-radius: 50%;
+  background: #34495A;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.cycle[aria-pressed="true"] { border-color: var(--jaune-baie); }
+.cycle[aria-pressed="true"] .cycle__voyant {
+  background: var(--voyant, var(--jaune-baie));
+  box-shadow: 0 0 0 3px rgba(243, 196, 47, 0.18), 0 0 12px var(--voyant, var(--jaune-baie));
+}
+.cycle[data-mousse] { --voyant: var(--mousse); }
+.cycle[data-eau] { --voyant: #6CB4E4; }
+
+/* Grille de drain : sépare le hero de la suite */
+.drain {
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, var(--encre) 0 22px, transparent 22px 30px);
+  opacity: 0.85;
+  mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* ---------- Proposition de valeur ---------- */
+.valeur { background: var(--surface-1); padding-block: var(--e-9); }
+.valeur .conteneur {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--e-8);
+  align-items: start;
+}
+@media (max-width: 900px) { .valeur .conteneur { grid-template-columns: 1fr; gap: var(--e-6); } }
+.valeur__titre {
+  margin: 0;
+  font-size: clamp(var(--t-xl), 1.8rem + 2vw, var(--t-2xl));
+  line-height: 1.02;
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--large);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.valeur__intro { margin: var(--e-5) 0 0; max-width: 28em; color: var(--encre-douce); }
+.raisons { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--encre); }
+.raison {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.4fr);
+  gap: var(--e-5);
+  padding-block: var(--e-5);
+  border-bottom: 1px solid var(--filet);
+}
+@media (max-width: 560px) { .raison { grid-template-columns: 1fr; gap: var(--e-2); } }
+.raison h3 {
+  margin: 0;
+  font-size: var(--t-md);
+  line-height: var(--lh-titre);
+  font-weight: 750;
+  font-variation-settings: "wdth" 112;
+}
+.raison p { margin: 0; max-width: var(--mesure); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="#">
+      <span class="marque__pastille" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#14232F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 5.5 7.4 5.5 10.6a5.5 5.5 0 0 1-11 0C6.5 10.4 9 7.2 12 3Z"/></svg>
+      </span>
+      Lave Auto Bastien
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#cycles">Les cycles</a>
+      <a href="#pourquoi">Pourquoi ici</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=1766+boulevard+Bastien+Qu%C3%A9bec">Nous trouver</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-titre">
+    <div class="conteneur">
+      <div class="hero__entete">
+        <p class="hero__lieu">Lavage extérieur libre-service, 1766, boulevard Bastien, Québec</p>
+        <h1 class="hero__titre" id="hero-titre">Le sel de l’hiver part ici.</h1>
+      </div>
+      <div class="hero__texte">
+        <p class="hero__chapeau">
+          Vous tenez la lance, on fournit la pression. Eau chaude, savon,
+          brosse moussante et cire dans une baie à l’abri. Vous lavez à votre
+          rythme et le propriétaire est sur place si vous avez besoin d’un coup de main.
+        </p>
+        <div class="actions">
+          <a class="bouton bouton--principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=1766+boulevard+Bastien+Qu%C3%A9bec">Obtenir l’itinéraire</a>
+          <a class="bouton bouton--secondaire" href="#cycles">Voir les cycles de lavage</a>
+        </div>
+      </div>
+
+      <div class="panneau" id="cycles" aria-labelledby="panneau-titre">
+        <div class="panneau__tete">
+          <h2 class="panneau__titre" id="panneau-titre">Sélecteur de la baie</h2>
+          <p class="panneau__aide">Touchez un cycle pour voir son rôle</p>
+        </div>
+
+        <div class="ecran" aria-live="polite">
+          <div class="ecran__numero" id="ecran-numero">1</div>
+          <div>
+            <p class="ecran__nom" id="ecran-nom">Prélavage</p>
+            <p class="ecran__texte" id="ecran-texte">Une solution qui ramollit le calcium, la boue et les insectes collés. Laissez agir une minute avant de passer au savon.</p>
+          </div>
+        </div>
+
+        <ul class="cycles" role="list">
+          <li><button class="cycle" type="button" aria-pressed="true" data-n="1"
+            data-nom="Prélavage"
+            data-texte="Une solution qui ramollit le calcium, la boue et les insectes collés. Laissez agir une minute avant de passer au savon."><span class="cycle__voyant"></span>Prélavage</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="2"
+            data-nom="Savon haute pression"
+            data-texte="Le gros du travail. Gardez la lance à une trentaine de centimètres et commencez par le bas de caisse et les passages de roue, là où le sel s’accumule."><span class="cycle__voyant"></span>Savon haute pression</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="3" data-mousse
+            data-nom="Brosse moussante"
+            data-texte="Pour la saleté qui résiste au jet. Rincez la brosse avant de l’appliquer sur la carrosserie, puis travaillez de haut en bas."><span class="cycle__voyant"></span>Brosse moussante</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="4" data-eau
+            data-nom="Rinçage"
+            data-texte="Retirez tout le savon, du toit vers le bas. N’oubliez pas les joints de portes et le dessous des rétroviseurs."><span class="cycle__voyant"></span>Rinçage</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="5"
+            data-nom="Cire"
+            data-texte="Une couche protectrice qui fait perler l’eau et aide la saleté à moins coller jusqu’au prochain lavage."><span class="cycle__voyant"></span>Cire</button></li>
+          <li><button class="cycle" type="button" aria-pressed="false" data-n="6" data-eau
+            data-nom="Rinçage sans traces"
+            data-texte="De l’eau adoucie pour finir. Elle sèche sans laisser de cernes de calcaire sur les vitres et la peinture foncée."><span class="cycle__voyant"></span>Rinçage sans traces</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="drain" aria-hidden="true"></div>
+
+  <section class="valeur" id="pourquoi" aria-labelledby="valeur-titre">
+    <div class="conteneur">
+      <div>
+        <h2 class="valeur__titre" id="valeur-titre">Un lavage fait par vous, avec le bon équipement.</h2>
+        <p class="valeur__intro">
+          Pas de rouleaux, pas de file pour un lavage minuté par quelqu’un d’autre.
+          Vous décidez où insister et combien de temps y mettre.
+        </p>
+      </div>
+
+      <ul class="raisons" role="list">
+        <li class="raison">
+          <h3>Aucun rouleau sur votre peinture</h3>
+          <p>Le jet haute pression et la brosse que vous guidez vous-même évitent les micro-rayures des lave-autos à rouleaux. C’est vous qui contrôlez ce qui touche la carrosserie.</p>
+        </li>
+        <li class="raison">
+          <h3>Vous payez le temps utilisé</h3>
+          <p>Un rinçage rapide après une tempête ou un lavage complet avant de vendre l’auto : la minuterie roule seulement quand vous lavez.</p>
+        </li>
+        <li class="raison">
+          <h3>Le dessous de caisse aussi</h3>
+          <p>La lance atteint là où le calcium fait le plus de dommages : les bas de caisse, les ailes intérieures et les passages de roue.</p>
+        </li>
+        <li class="raison">
+          <h3>Quelqu’un sur place</h3>
+          <p>Le propriétaire est là pour vous montrer le sélecteur, changer de la monnaie ou vous dépanner si une baie fait des siennes.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var boutons = document.querySelectorAll('.cycle');
+    var numero = document.getElementById('ecran-numero');
+    var nom = document.getElementById('ecran-nom');
+    var texte = document.getElementById('ecran-texte');
+    boutons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        boutons.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        numero.textContent = b.dataset.n;
+        nom.textContent = b.dataset.nom;
+        texte.textContent = b.dataset.texte;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
