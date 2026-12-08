@@ -15,21 +15,23 @@
    ========================================================= */
 :root {
   /* Couleur */
-  --beton:        #DDE2E4;  /* fond principal, béton mouillé */
-  --vapeur:       #F5F7F7;  /* surface claire, élevée */
-  --encre:        #14232F;  /* texte, panneau de commande */
-  --encre-douce:  #44535E;  /* texte secondaire sur clair */
-  --jaune-baie:   #F3C42F;  /* repères, action principale */
-  --rincage:      #2C78AE;  /* eau, liens */
+  --beton:        #DFE4EA;  /* fond principal, béton mouillé */
+  --vapeur:       #F5F7FA;  /* surface claire, élevée */
+  --encre:        #12264A;  /* marine Bastien : texte, panneau de commande */
+  --encre-douce:  #435373;  /* texte secondaire sur clair */
+  --bleu-bastien: #0A6CB1;  /* bleu du logo et du bouton actuel : actions */
+  --bleu-fonce:   #08588F;  /* survol des actions */
+  --bleu-ciel:    #6EC3EE;  /* repères sur fond marine */
+  --rincage:      var(--bleu-bastien);  /* liens, focus */
   --mousse:       #E7A3C1;  /* brosse moussante uniquement */
-  --filet:        #B7C0C5;  /* filets sur béton */
+  --filet:        #B4BFCC;  /* filets sur béton */
 
   /* Surfaces (contraste croissant) */
   --surface-0: var(--beton);
   --surface-1: var(--vapeur);
   --surface-2: var(--encre);       /* inversée */
-  --sur-encre: #E9EEF0;            /* texte sur surface-2 */
-  --sur-encre-doux: #9FB0BB;
+  --sur-encre: #EDF2F8;            /* texte sur surface-2 */
+  --sur-encre-doux: #9DB0CF;
 
   /* Typographie : une famille, l'axe de largeur fait le travail */
   --famille: "Archivo", "Helvetica Neue", Helvetica, sans-serif;
@@ -75,7 +77,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--rincage); outline-offset: 3px; }
-.panneau :focus-visible { outline-color: var(--jaune-baie); }
+.panneau :focus-visible, .avis :focus-visible { outline-color: var(--bleu-ciel); }
 
 .conteneur {
   width: 100%;
@@ -99,7 +101,7 @@ a { color: inherit; }
 .marque__pastille {
   width: 2.25rem; height: 2.25rem;
   border-radius: 4px;
-  background: var(--jaune-baie);
+  background: var(--bleu-bastien);
   display: grid; place-items: center;
 }
 .marque__pastille svg { width: 1.25rem; height: 1.25rem; }
@@ -156,8 +158,8 @@ a { color: inherit; }
   border: 2px solid var(--encre);
   cursor: pointer;
 }
-.bouton--principal { background: var(--jaune-baie); border-color: var(--jaune-baie); color: var(--encre); }
-.bouton--principal:hover { background: #E5B41C; border-color: #E5B41C; }
+.bouton--principal { background: var(--bleu-bastien); border-color: var(--bleu-bastien); color: #fff; }
+.bouton--principal:hover { background: var(--bleu-fonce); border-color: var(--bleu-fonce); }
 .bouton--secondaire { background: transparent; color: var(--encre); }
 .bouton--secondaire:hover { background: var(--encre); color: var(--sur-encre); }
 
@@ -167,13 +169,13 @@ a { color: inherit; }
   color: var(--sur-encre);
   border-radius: var(--rayon-panneau);
   padding: var(--e-5);
-  box-shadow: inset 0 0 0 1px #24384A, 0 24px 48px -28px rgba(20, 35, 47, 0.55);
+  box-shadow: inset 0 0 0 1px #22396A, 0 24px 48px -28px rgba(18, 38, 74, 0.6);
 }
 .panneau__tete {
   display: flex; justify-content: space-between; align-items: baseline;
   gap: var(--e-4);
   padding-bottom: var(--e-4);
-  border-bottom: 1px solid #2A3E4F;
+  border-bottom: 1px solid #284172;
 }
 .panneau__titre { margin: 0; font-size: var(--t-sm); font-weight: 600; color: var(--sur-encre-doux); }
 .panneau__aide { margin: 0; font-size: var(--t-xs); color: var(--sur-encre-doux); }
@@ -191,7 +193,7 @@ a { color: inherit; }
   line-height: 0.8;
   font-weight: 900;
   font-variation-settings: "wdth" var(--etroit);
-  color: var(--jaune-baie);
+  color: var(--bleu-ciel);
   font-variant-numeric: tabular-nums;
   min-width: 1.1ch;
 }
@@ -203,7 +205,7 @@ a { color: inherit; }
   font-variation-settings: "wdth" var(--large);
   letter-spacing: -0.015em;
 }
-.ecran__texte { margin: var(--e-2) 0 0; font-size: var(--t-sm); color: #C3D0D8; max-width: 30em; }
+.ecran__texte { margin: var(--e-2) 0 0; font-size: var(--t-sm); color: #C4D2E6; max-width: 30em; }
 
 .cycles {
   list-style: none; margin: 0; padding: 0;
@@ -216,27 +218,27 @@ a { color: inherit; }
   min-height: 3rem;
   padding: var(--e-2) var(--e-3);
   border-radius: var(--rayon-panneau);
-  border: 1px solid #2E4456;
-  background: #1A2D3B;
+  border: 1px solid #2B4778;
+  background: #183262;
   color: var(--sur-encre);
   font: inherit; font-size: var(--t-xs); font-weight: 600; line-height: 1.2;
   text-align: left;
   cursor: pointer;
 }
-.cycle:hover { border-color: #4B6478; }
+.cycle:hover { border-color: #4A66A0; }
 .cycle__voyant {
   flex: none;
   width: 0.625rem; height: 0.625rem; border-radius: 50%;
-  background: #34495A;
+  background: #33507F;
   transition: background-color 160ms ease, box-shadow 160ms ease;
 }
-.cycle[aria-pressed="true"] { border-color: var(--jaune-baie); }
+.cycle[aria-pressed="true"] { border-color: var(--bleu-ciel); }
 .cycle[aria-pressed="true"] .cycle__voyant {
-  background: var(--voyant, var(--jaune-baie));
-  box-shadow: 0 0 0 3px rgba(243, 196, 47, 0.18), 0 0 12px var(--voyant, var(--jaune-baie));
+  background: var(--voyant, var(--bleu-ciel));
+  box-shadow: 0 0 0 3px rgba(110, 195, 238, 0.2), 0 0 12px var(--voyant, var(--bleu-ciel));
 }
 .cycle[data-mousse] { --voyant: var(--mousse); }
-.cycle[data-eau] { --voyant: #6CB4E4; }
+.cycle[data-eau] { --voyant: #C3E8FB; }
 
 /* Grille de drain : sépare le hero de la suite */
 .drain {
@@ -346,8 +348,9 @@ a { color: inherit; }
   grid-column: 3; grid-row: 1 / span 2;
   width: 11rem; aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--jaune-baie);
-  box-shadow: inset 0 0 0 10px #E5B41C, inset 0 0 0 12px var(--encre);
+  background: var(--bleu-bastien);
+  color: #fff;
+  box-shadow: inset 0 0 0 10px var(--bleu-fonce), inset 0 0 0 12px var(--bleu-ciel);
   display: grid; place-content: center; text-align: center;
 }
 .jeton__valeur {
@@ -388,7 +391,7 @@ a { color: inherit; }
 .avis { background: var(--surface-2); color: var(--sur-encre); padding-block: var(--e-9); }
 .avis .section-titre { color: var(--sur-encre); }
 .avis__note { margin: var(--e-3) 0 0; color: var(--sur-encre-doux); font-size: var(--t-sm); }
-.etoiles { color: var(--jaune-baie); letter-spacing: 0.1em; font-size: var(--t-md); }
+.etoiles { color: var(--bleu-ciel); letter-spacing: 0.1em; font-size: var(--t-md); }
 .citation-vedette {
   margin: var(--e-7) 0 0;
   max-width: 24em;
@@ -406,8 +409,8 @@ a { color: inherit; }
   max-width: 56rem;
 }
 @media (max-width: 720px) { .citations { grid-template-columns: 1fr; } }
-.citations blockquote { margin: 0; padding-left: var(--e-4); border-left: 3px solid var(--jaune-baie); }
-.citations p { margin: 0; color: #C9D5DC; }
+.citations blockquote { margin: 0; padding-left: var(--e-4); border-left: 3px solid var(--bleu-ciel); }
+.citations p { margin: 0; color: #C8D5E8; }
 .avis .bouton--secondaire { border-color: var(--sur-encre); color: var(--sur-encre); margin-top: var(--e-7); }
 .avis .bouton--secondaire:hover { background: var(--sur-encre); color: var(--encre); }
 
@@ -450,7 +453,7 @@ a { color: inherit; }
   <div class="conteneur">
     <a class="marque" href="#">
       <span class="marque__pastille" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#14232F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 5.5 7.4 5.5 10.6a5.5 5.5 0 0 1-11 0C6.5 10.4 9 7.2 12 3Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 5.5 7.4 5.5 10.6a5.5 5.5 0 0 1-11 0C6.5 10.4 9 7.2 12 3Z"/></svg>
       </span>
       Lave-Auto Bastien
     </a>
