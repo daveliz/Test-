@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pâtisserie à l'Européenne — Neufchâtel, Québec</title>
+<meta name="description" content="Pâtisseries, gâteaux et viennoiseries d'inspiration européenne, faits sur place au 9750, boulevard de l'Ormière, à Québec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pistache: #E4EBD6;
+    --bouteille: #1E3A2B;
+    --framboise: #B8294F;
+    --chocolat: #3B2219;
+    --glace: #FFFDFB;
+    --display: "Young Serif", Georgia, serif;
+    --texte: "Instrument Sans", system-ui, sans-serif;
+    --mesure: 34rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--pistache);
+    color: var(--chocolat);
+    font: 400 1.0625rem/1.6 var(--texte);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--framboise); outline-offset: 3px; border-radius: 2px; }
+  .saut { position: absolute; left: -999px; }
+  .saut:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--glace); padding: .5rem 1rem; }
+  .enveloppe { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Placeholders to confirm with the client */
+  .a-confirmer {
+    outline: 1.5px dashed var(--framboise);
+    outline-offset: 2px;
+    border-radius: 2px;
+    color: var(--framboise);
+  }
+
+  /* ---------- Awning ---------- */
+  .auvent {
+    position: relative;
+    height: 7.5rem;
+    background: repeating-linear-gradient(90deg, var(--bouteille) 0 3.5rem, var(--glace) 3.5rem 7rem);
+    transform-origin: top;
+    animation: deroule 900ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  .auvent::after {
+    /* scalloped edge */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1.75rem;
+    height: 1.75rem;
+    background:
+      radial-gradient(circle at 1.75rem 0, var(--bouteille) 1.75rem, transparent 1.78rem) 0 0 / 7rem 1.75rem repeat-x,
+      radial-gradient(circle at 5.25rem 0, var(--glace) 1.75rem, transparent 1.78rem) 0 0 / 7rem 1.75rem repeat-x;
+    filter: drop-shadow(0 6px 4px rgba(59, 34, 25, .12));
+  }
+  @keyframes deroule { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  .navigation {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+  }
+  .enseigne {
+    background: var(--glace);
+    color: var(--bouteille);
+    font: 1.25rem/1.1 var(--display);
+    text-decoration: none;
+    padding: .7rem 1.1rem;
+    border: 2px solid var(--bouteille);
+    border-radius: .35rem;
+  }
+  .navigation ul {
+    display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0;
+  }
+  .navigation ul a {
+    display: block;
+    background: var(--glace);
+    border: 2px solid var(--bouteille);
+    border-radius: .35rem;
+    padding: .45rem .85rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--bouteille);
+  }
+  .navigation ul a:hover { background: var(--bouteille); color: var(--glace); }
+
+  /* ---------- Hero ---------- */
+  .accueil {
+    padding: 6rem 0 5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    align-items: end;
+  }
+  .accueil h1 {
+    font: 400 clamp(2.75rem, 6.5vw, 5.5rem)/1.02 var(--display);
+    color: var(--bouteille);
+    margin: 0;
+    grid-column: 1 / -1;
+    max-width: 15ch;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .accueil p { max-width: var(--mesure); margin: 0 0 2rem; font-size: 1.1875rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .bouton {
+    display: inline-block;
+    padding: .9rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--framboise);
+  }
+  .bouton.plein { background: var(--framboise); color: var(--glace); }
+  .bouton.plein:hover { background: #9a2041; border-color: #9a2041; }
+  .bouton.contour { color: var(--framboise); }
+  .bouton.contour:hover { background: var(--glace); }
+
+  .carte-du-jour {
+    background: var(--glace);
+    border-radius: 1.25rem 1.25rem .35rem .35rem;
+    padding: 1.75rem 1.75rem 1.5rem;
+    border-bottom: 6px solid var(--bouteille);
+  }
+  .statut {
+    display: flex; align-items: center; gap: .6rem;
+    font-weight: 600; margin: 0 0 1rem;
+  }
+  .statut::before {
+    content: ""; width: .7rem; height: .7rem; border-radius: 50%;
+    background: var(--statut, #8a8a8a);
+  }
+  .statut[data-etat="ouvert"] { --statut: #2f8a4f; }
+  .statut[data-etat="ferme"] { --statut: var(--framboise); }
+  .carte-du-jour address { font-style: normal; font-size: 1.125rem; margin-bottom: 1rem; }
+  .carte-du-jour address strong { font: 400 1.5rem/1.2 var(--display); color: var(--bouteille); display: block; }
+  .carte-du-jour a { font-weight: 500; }
+
+  /* ---------- Display case ---------- */
+  .vitrine { background: var(--bouteille); color: var(--glace); padding: 5.5rem 0 6rem; }
+  .vitrine h2, .commande h2, .visite h2 {
+    font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--display);
+    margin: 0 0 .75rem;
+  }
+  .vitrine .intro { max-width: var(--mesure); margin: 0 0 3rem; opacity: .85; }
+  .tablettes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .tablette {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0 1.75rem;
+    position: relative;
+  }
+  .tablette::after {
+    /* glass shelf */
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: .55rem;
+    background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.08));
+    border-top: 1px solid rgba(255,255,255,.6);
+    border-radius: 1px;
+  }
+  .tablette h3 { font: 400 1.5rem/1.2 var(--display); margin: 0; color: #f6c7d3; }
+  .tablette ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    align-content: start;
+  }
+  .tablette li {
+    color: var(--bouteille);
+    background: var(--glace);
+    padding: .45rem .9rem;
+    border-radius: 999px 999px .3rem .3rem;
+    font-weight: 500;
+  }
+
+  /* ---------- Cake orders ---------- */
+  .commande { padding: 6rem 0; }
+  .commande .intro { max-width: var(--mesure); margin: 0 0 3rem; }
+  .etapes {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;
+    counter-reset: etape;
+  }
+  .etapes li { counter-increment: etape; border-top: 2px solid var(--bouteille); padding-top: 1.25rem; }
+  .etapes li::before {
+    content: counter(etape);
+    display: grid; place-items: center;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: var(--framboise); color: var(--glace);
+    font: 400 1.25rem/1 var(--display);
+    margin-bottom: 1rem;
+  }
+  .etapes h3 { font: 400 1.375rem/1.25 var(--display); color: var(--bouteille); margin: 0 0 .5rem; }
+  .etapes p { margin: 0; max-width: 28ch; }
+
+  /* ---------- Visit ---------- */
+  .visite { background: var(--glace); padding: 5.5rem 0; }
+  .visite-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .visite h2, .commande h2 { color: var(--bouteille); }
+  .heures { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .heures th, .heures td { text-align: left; padding: .6rem 0; border-bottom: 1px solid #e0d8d2; }
+  .heures th { font-weight: 500; }
+  .heures td { text-align: right; }
+  .heures tr.aujourdhui th, .heures tr.aujourdhui td { color: var(--framboise); font-weight: 600; }
+  .visite address { font-style: normal; font-size: 1.1875rem; margin: 1rem 0 1.5rem; }
+
+  footer { background: var(--chocolat); color: #eadfd8; padding: 2.5rem 0; font-size: .95rem; }
+  footer .enveloppe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  footer p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .accueil { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 4.5rem; }
+    .tablette { grid-template-columns: 1fr; gap: 1rem; }
+    .etapes { grid-template-columns: 1fr; gap: 2rem; }
+    .visite-grille { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  @media (max-width: 640px) {
+    .auvent { height: 6rem; background-size: auto; }
+    .navigation ul { display: none; }
+    .enseigne { font-size: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .auvent { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="auvent">
+  <nav class="navigation enveloppe" aria-label="Navigation principale">
+    <a class="enseigne" href="#">Pâtisserie à l'Européenne</a>
+    <ul>
+      <li><a href="#vitrine">La vitrine</a></li>
+      <li><a href="#commande">Commander un gâteau</a></li>
+      <li><a href="#visite">Heures et adresse</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu">
+  <section class="accueil enveloppe" aria-labelledby="titre">
+    <h1 id="titre">Des pâtisseries d'Europe, faites chaque matin à Neufchâtel.</h1>
+    <div>
+      <p>Mille-feuilles, tartes aux fruits, forêts-noires et croissants au beurre : tout sort de notre cuisine, boulevard de l'Ormière. Passez choisir en vitrine ou commandez le gâteau de votre prochaine fête.</p>
+      <div class="actions">
+        <a class="bouton plein" href="#commande">Commander un gâteau</a>
+        <a class="bouton contour" href="#vitrine">Voir la vitrine</a>
+      </div>
+    </div>
+
+    <aside class="carte-du-jour" aria-label="Aujourd'hui">
+      <p class="statut" id="statut" data-etat="inconnu">Heures du jour</p>
+      <address>
+        <strong>9750, boul. de l'Ormière</strong>
+        Québec (Neufchâtel)
+      </address>
+      <a href="https://www.google.com/maps/search/?api=1&query=9750+boulevard+de+l'Ormi%C3%A8re+Qu%C3%A9bec">Obtenir l'itinéraire</a>
+    </aside>
+  </section>
+
+  <section class="vitrine" id="vitrine" aria-labelledby="titre-vitrine">
+    <div class="enveloppe">
+      <h2 id="titre-vitrine">Dans la vitrine</h2>
+      <p class="intro">La sélection change selon les saisons et les arrivages. Ce qui suit, c'est ce que vous trouverez presque toujours.</p>
+      <ul class="tablettes">
+        <li class="tablette">
+          <h3>Pâtisseries individuelles</h3>
+          <ul><li>Mille-feuille</li><li>Éclair au chocolat</li><li>Paris-Brest</li><li>Tartelette aux fruits</li><li>Religieuse</li></ul>
+        </li>
+        <li class="tablette">
+          <h3>Gâteaux entiers</h3>
+          <ul><li>Forêt-noire</li><li>Sachertorte</li><li>Fraisier</li><li>Opéra</li><li>Gâteau mousse</li></ul>
+        </li>
+        <li class="tablette">
+          <h3>Viennoiseries</h3>
+          <ul><li>Croissant au beurre</li><li>Chocolatine</li><li>Chausson aux pommes</li><li>Strudel</li></ul>
+        </li>
+        <li class="tablette">
+          <h3>À emporter</h3>
+          <ul><li>Biscuits au beurre</li><li>Macarons</li><li>Florentins</li><li>Café et thé</li></ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="commande enveloppe" id="commande" aria-labelledby="titre-commande">
+    <h2 id="titre-commande">Commander un gâteau</h2>
+    <p class="intro">Anniversaire, baptême, mariage ou simple dimanche en famille : on prépare votre gâteau sur mesure.</p>
+    <ol class="etapes">
+      <li>
+        <h3>Choisissez votre gâteau</h3>
+        <p>Une saveur de la vitrine, une taille pour le nombre d'invités et, si vous le voulez, une inscription.</p>
+      </li>
+      <li>
+        <h3>Appelez-nous ou passez</h3>
+        <p>Idéalement <span class="a-confirmer">48&nbsp;heures</span> à l'avance, au <a class="a-confirmer" href="tel:">418&nbsp;XXX-XXXX</a>.</p>
+      </li>
+      <li>
+        <h3>Ramassez-le en boutique</h3>
+        <p>Votre gâteau vous attend au comptoir, emballé et prêt à transporter.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="visite" id="visite" aria-labelledby="titre-visite">
+    <div class="enveloppe visite-grille">
+      <div>
+        <h2 id="titre-visite">Nous trouver</h2>
+        <address>
+          9750, boulevard de l'Ormière<br>
+          Québec (Québec)<br>
+          <span class="a-confirmer">Code postal</span>
+        </address>
+        <a class="bouton plein" href="https://www.google.com/maps/search/?api=1&query=9750+boulevard+de+l'Ormi%C3%A8re+Qu%C3%A9bec">Obtenir l'itinéraire</a>
+      </div>
+      <div>
+        <h2>Heures d'ouverture</h2>
+        <table class="heures">
+          <caption class="saut">Heures d'ouverture de la boutique</caption>
+          <tbody id="heures"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="enveloppe">
+    <p>Pâtisserie à l'Européenne, 9750, boul. de l'Ormière, Québec</p>
+    <p><a class="a-confirmer" href="tel:" style="color:#f6c7d3">418 XXX-XXXX</a></p>
+  </div>
+</footer>
+
+<script>
+  // Hours: 0 = Sunday. null = not yet confirmed.
+  const HEURES = [
+    { jour: "Dimanche", ouvre: 8, ferme: 17 },
+    { jour: "Lundi",    ouvre: 8, ferme: 17.5 },
+    { jour: "Mardi",    ouvre: 8, ferme: 17.5 },
+    { jour: "Mercredi", ouvre: 8, ferme: 17.5 },
+    { jour: "Jeudi",    ouvre: 8, ferme: 20 },
+    { jour: "Vendredi", ouvre: null, ferme: null },
+    { jour: "Samedi",   ouvre: null, ferme: null },
+  ];
+  const fmt = h => {
+    const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    return hh + " h" + (mm ? " " + String(mm).padStart(2, "0") : "");
+  };
+  const plage = d => d.ouvre == null ? "À confirmer" : fmt(d.ouvre) + " à " + fmt(d.ferme);
+
+  // Time in Québec, whatever the visitor's timezone
+  const partsQc = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Toronto", weekday: "short", hour: "numeric", minute: "numeric", hour12: false
+  }).formatToParts(new Date());
+  const get = t => partsQc.find(p => p.type === t).value;
+  const jourIdx = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
+  const maintenant = (+get("hour") % 24) + (+get("minute")) / 60;
+
+  // Table, starting on Monday
+  const tbody = document.getElementById("heures");
+  [1,2,3,4,5,6,0].forEach(i => {
+    const d = HEURES[i], tr = document.createElement("tr");
+    if (i === jourIdx) tr.className = "aujourdhui";
+    tr.innerHTML = `<th scope="row">${d.jour}</th><td${d.ouvre == null ? ' class="a-confirmer"' : ""}>${plage(d)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Today's status
+  const statut = document.getElementById("statut");
+  const auj = HEURES[jourIdx];
+  if (auj.ouvre == null) {
+    statut.textContent = "Heures d'aujourd'hui à confirmer";
+  } else if (maintenant >= auj.ouvre && maintenant < auj.ferme) {
+    statut.dataset.etat = "ouvert";
+    statut.textContent = "Ouvert jusqu'à " + fmt(auj.ferme);
+  } else {
+    statut.dataset.etat = "ferme";
+    statut.textContent = maintenant < auj.ouvre ? "Ouvre aujourd'hui à " + fmt(auj.ouvre) : "Fermé pour aujourd'hui";
+  }
+</script>
+</body>
+</html>
