@@ -285,6 +285,7 @@ a { color: inherit; }
   margin: 0;
   opacity: 0;
   cursor: ew-resize;
+  touch-action: pan-y;
   -webkit-appearance: none; appearance: none;
 }
 .panneau__curseur:focus-visible ~ .raclette .raclette__poignee {
@@ -344,6 +345,9 @@ a { color: inherit; }
   .panneau { padding-right: 26%; min-height: 460px; }
   .panneau__titre { font-size: 2.5rem; }
   .entete__rangee { gap: var(--e-3); }
+}
+@media (max-width: 359px) {
+  .entete__rangee { flex-wrap: wrap; row-gap: var(--e-1); }
   .marque__metier { display: none; }
 }
 
@@ -562,6 +566,206 @@ a { color: inherit; }
   .vehicules label { padding-inline: var(--e-3); }
   .vehicules__choix > * { flex: 1; text-align: center; }
 }
+
+/* ============================================================
+   Traitement Nano : peinture, donc surface foncée
+   ============================================================ */
+.nano { padding-bottom: var(--e-9); }
+.nano__panneau {
+  border-radius: var(--r-panneau);
+  color: #E8EEF3;
+  background:
+    radial-gradient(90% 70% at 0% 0%, #2B3E51 0%, transparent 60%),
+    linear-gradient(175deg, var(--bitume-2), var(--bitume) 60%, #0F1820);
+  padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e-7) var(--e-5);
+}
+.nano__texte { grid-column: 1 / span 6; }
+.nano__texte .titre { font-size: var(--t-3xl); color: #FFFFFF; }
+.nano__texte p { margin: var(--e-5) 0 0; color: #B9C6D2; max-width: 44ch; }
+.nano__faits {
+  grid-column: 8 / -1;
+  align-self: end;
+  margin: 0;
+  display: grid; gap: var(--e-5);
+}
+.nano__faits div { border-top: 1px solid rgba(255,255,255,.16); padding-top: var(--e-4); }
+.nano__faits dt { color: #B9C6D2; font-size: var(--t-s); }
+.nano__faits dd {
+  margin: var(--e-1) 0 0;
+  font-variation-settings: "wdth" 112;
+  font-weight: 750;
+  font-size: var(--t-l);
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+/* La frise de 24 mois */
+.frise { grid-column: 1 / -1; }
+.frise__titre { margin: 0 0 var(--e-7); font-size: var(--t-s); color: #B9C6D2; font-weight: 500; }
+.frise__mois {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+}
+.frise__mois li {
+  position: relative;
+  height: 56px;
+  border-radius: 3px;
+  background: rgba(255,255,255,.08);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: var(--e-2);
+  font-size: 0.72rem;
+  color: #8FA0B0;
+}
+.frise__mois li[data-hiver] { background: var(--lave-glace-clair); color: var(--bitume); font-weight: 650; }
+.frise__mois li[data-janvier]::before {
+  content: attr(data-janvier);
+  position: absolute; top: -22px; left: 0;
+  font-size: var(--t-xs); color: #FFFFFF; font-weight: 600;
+}
+.frise__legende {
+  display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-5);
+  margin: var(--e-4) 0 0;
+  font-size: var(--t-s); color: #B9C6D2;
+}
+.frise__legende span::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+  margin-right: var(--e-2); vertical-align: -1px;
+  background: var(--lave-glace-clair);
+}
+.frise__legende span + span::before { background: rgba(255,255,255,.12); }
+.frise { padding-top: var(--e-5); }
+
+@media (max-width: 860px) {
+  .nano__texte, .nano__faits { grid-column: 1 / -1; }
+  .nano__texte .titre { font-size: var(--t-2xl); }
+  .frise__mois { grid-template-columns: repeat(12, 1fr); row-gap: 28px; }
+  .frise__mois li { height: 44px; font-size: 0.6rem; }
+}
+
+/* ============================================================
+   Carte privilège
+   ============================================================ */
+.privilege {
+  padding-block: var(--e-9) var(--e-10);
+}
+.privilege__grille {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e-7) var(--e-5);
+  align-items: center;
+}
+/* La carte elle-même : une forme justifiée, c'est une vraie carte */
+.carte-objet {
+  grid-column: 1 / span 5;
+  aspect-ratio: 85.6 / 54;
+  border-radius: 16px;
+  padding: clamp(18px, 2.4vw, 32px);
+  color: #FFFFFF;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(255,255,255,.22), transparent 50%),
+    linear-gradient(135deg, #1A6EE6, var(--lave-glace) 55%, #0947A6);
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 24px 48px -20px rgba(11, 60, 140, .55);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.carte-objet__marque {
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 850;
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
+  line-height: 1;
+}
+.carte-objet__type { font-size: var(--t-s); opacity: .85; margin-top: var(--e-1); }
+.carte-objet__bas { display: flex; justify-content: space-between; align-items: flex-end; font-size: var(--t-s); }
+.carte-objet__valeur {
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1;
+}
+.privilege__texte { grid-column: 7 / -1; }
+.privilege__texte .titre { font-size: var(--t-2xl); }
+.privilege__texte p { margin: var(--e-5) 0 0; color: var(--acier); max-width: 46ch; }
+.privilege__prix {
+  margin: var(--e-6) 0 var(--e-6);
+  display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-6);
+}
+.privilege__prix div { display: grid; }
+.privilege__prix strong {
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+}
+.privilege__prix span { font-size: var(--t-s); color: var(--acier); }
+
+@media (max-width: 860px) {
+  .carte-objet, .privilege__texte { grid-column: 1 / -1; }
+  .carte-objet { max-width: 420px; }
+}
+
+/* ============================================================
+   Nous trouver
+   ============================================================ */
+.trouver {
+  background: var(--mousse);
+  border-top: 1px solid var(--trait);
+  padding-block: var(--e-10) var(--e-9);
+}
+.trouver__grille {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e-7) var(--e-5);
+}
+.trouver__adresse { grid-column: 1 / span 7; }
+.trouver__adresse .titre { font-size: var(--t-3xl); }
+.trouver__adresse address {
+  font-style: normal;
+  margin-top: var(--e-5);
+  font-size: var(--t-m);
+  line-height: 1.4;
+}
+.trouver__adresse p { color: var(--acier); margin: var(--e-3) 0 0; max-width: 40ch; }
+.trouver__liens { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-6); }
+
+.heures { grid-column: 9 / -1; align-self: start; }
+.heures h3 { margin: 0 0 var(--e-3); font-size: var(--t-m); font-variation-settings: "wdth" 112; font-weight: 750; }
+.heures table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.heures th, .heures td {
+  text-align: left; font-weight: 400;
+  padding: var(--e-3) 0;
+  border-top: 1px solid var(--trait);
+}
+.heures td { text-align: right; }
+.heures tr:last-child th, .heures tr:last-child td { border-bottom: 1px solid var(--trait); }
+.heures tr[aria-current] th, .heures tr[aria-current] td { font-weight: 700; color: var(--lave-glace); }
+.heures tr[aria-current] th::after { content: " (aujourd’hui)"; font-weight: 400; }
+
+@media (max-width: 860px) {
+  .trouver__adresse, .heures { grid-column: 1 / -1; }
+  .trouver__adresse .titre { font-size: var(--t-2xl); }
+}
+
+/* Très petits écrans : les titres de section descendent d'un cran */
+@media (max-width: 420px) {
+  .main__intro .titre, .forfaits__tete .titre, .nano__texte .titre,
+  .privilege__texte .titre, .trouver__adresse .titre { font-size: var(--t-xl); }
+}
+
+/* Pied de page */
+.pied {
+  background: var(--glace);
+  padding-block: var(--e-7);
+  font-size: var(--t-s);
+  color: var(--acier);
+}
+.pied__rangee { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-4); }
+.pied p { margin: 0; }
+.pied a { text-decoration-color: var(--trait); text-underline-offset: 3px; }
+.pied a:hover { color: var(--bitume); }
 </style>
 </head>
 <body>
@@ -743,7 +947,91 @@ a { color: inherit; }
     </div>
   </section>
 
+  <!-- ========== Traitement Nano ========== -->
+  <section class="nano" id="nano" aria-labelledby="nano-titre">
+    <div class="contenant">
+      <div class="nano__panneau">
+        <div class="nano__texte">
+          <h2 class="titre" id="nano-titre">Une application, deux hivers de protection.</h2>
+          <p>Le traitement Nano dépose une couche protectrice sur le vernis. Elle résiste à l'abrasion pendant environ deux ans. Le calcium colle moins, l'eau perle et glisse, et chaque lavage prend moins de temps.</p>
+        </div>
+        <dl class="nano__faits">
+          <div><dt>Durée de la protection</dt><dd>Environ 2 ans</dd></div>
+          <div><dt>Ce qu'il protège</dt><dd>Le vernis, contre l'abrasion et le sel</dd></div>
+        </dl>
+
+        <div class="frise">
+          <p class="frise__titre" id="frise-titre">Appliqué ce mois-ci, le traitement vous protège jusqu'en <span id="frise-fin">novembre 2028</span>.</p>
+          <ol class="frise__mois" id="frise" aria-labelledby="frise-titre"></ol>
+          <p class="frise__legende"><span>Saison du sel, de décembre à mars</span><span>Reste de l'année</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Carte privilège ========== -->
+  <!-- Montants tirés de la page d'accueil actuelle (« à partir de 325 $, valeur de plus de 600 $ »).
+       D'autres pages du site affichent des montants différents : à confirmer avec le commerce. -->
+  <section class="privilege" id="carte" aria-labelledby="carte-titre">
+    <div class="contenant privilege__grille">
+      <div class="carte-objet" aria-hidden="true">
+        <div>
+          <div class="carte-objet__marque">Lave-auto Suprême</div>
+          <div class="carte-objet__type">Carte privilège</div>
+        </div>
+        <div class="carte-objet__bas">
+          <span>Valeur de plus de</span>
+          <span class="carte-objet__valeur">600 $</span>
+        </div>
+      </div>
+      <div class="privilege__texte">
+        <h2 class="titre" id="carte-titre">Payez une fois, revenez toute l'année.</h2>
+        <p>La carte privilège regroupe plusieurs services d'entretien à prix réduit. Vous la présentez au comptoir à chaque visite, et on s'occupe du reste.</p>
+        <div class="privilege__prix">
+          <div><strong>325 $</strong><span>à partir de, selon le véhicule</span></div>
+        </div>
+        <a class="bouton bouton--contour" href="tel:+14186241078">Demander ce qu'elle comprend pour mon véhicule</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Nous trouver ========== -->
+  <section class="trouver" id="nous-trouver" aria-labelledby="trouver-titre">
+    <div class="contenant trouver__grille">
+      <div class="trouver__adresse">
+        <h2 class="titre" id="trouver-titre">Sur Louis-XIV, près des Galeries de la Capitale.</h2>
+        <address>165, boulevard Louis-XIV<br>Québec (Québec), secteur Charlesbourg</address>
+        <p>Vous avez des courses à faire? Pendant qu'on s'occupe de votre véhicule, les Galeries sont tout près.</p>
+        <div class="trouver__liens">
+          <a class="bouton bouton--plein" href="tel:+14186241078">Appeler le 418 624-1078</a>
+          <a class="bouton bouton--contour" href="https://www.google.com/maps/search/?api=1&amp;query=165+boulevard+Louis-XIV+Qu%C3%A9bec" rel="noopener">Ouvrir l'itinéraire</a>
+        </div>
+      </div>
+      <div class="heures">
+        <h3>Heures d'ouverture</h3>
+        <table id="heures">
+          <tbody>
+            <tr data-jour="1"><th scope="row">Lundi</th><td>8 h à 17 h</td></tr>
+            <tr data-jour="2"><th scope="row">Mardi</th><td>8 h à 17 h</td></tr>
+            <tr data-jour="3"><th scope="row">Mercredi</th><td>8 h à 17 h</td></tr>
+            <tr data-jour="4"><th scope="row">Jeudi</th><td>8 h à 17 h</td></tr>
+            <tr data-jour="5"><th scope="row">Vendredi</th><td>8 h à 17 h</td></tr>
+            <tr data-jour="6"><th scope="row">Samedi</th><td>8 h à 13 h</td></tr>
+            <tr data-jour="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 </main>
+<footer class="pied">
+  <div class="contenant pied__rangee">
+    <p>Lave-auto Suprême, esthétique automobile. 165, boulevard Louis-XIV, Québec.</p>
+    <p><a href="tel:+14186241078">418 624-1078</a></p>
+  </div>
+</footer>
+
 
 <script>
 /* ---------- Raclette ---------- */
@@ -846,6 +1134,35 @@ a { color: inherit; }
       });
     });
   });
+})();
+
+/* ---------- Frise Nano : 24 mois à partir d'aujourd'hui ---------- */
+(function () {
+  const frise = document.getElementById('frise');
+  const noms = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const complets = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const maintenant = new Date();
+  let m = maintenant.getMonth(), a = maintenant.getFullYear();
+  for (let i = 0; i < 24; i++) {
+    const li = document.createElement('li');
+    li.textContent = noms[m].charAt(0).toUpperCase();
+    const hiver = m === 11 || m <= 2;
+    li.setAttribute('aria-label', complets[m] + ' ' + a + (hiver ? ', saison du sel' : ''));
+    if (hiver) li.dataset.hiver = '';
+    // L'année s'affiche en janvier, et sur le premier mois s'il reste de la place avant janvier.
+    if (m === 0 || (i === 0 && m <= 9)) li.dataset.janvier = a;
+    if (i === 23) document.getElementById('frise-fin').textContent = complets[m] + ' ' + a;
+    frise.appendChild(li);
+    m++; if (m === 12) { m = 0; a++; }
+  }
+})();
+
+/* ---------- Heures : surligner aujourd'hui ---------- */
+(function () {
+  const jour = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short' }).format(new Date());
+  const index = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[jour];
+  const rangee = document.querySelector('#heures tr[data-jour="' + index + '"]');
+  if (rangee) rangee.setAttribute('aria-current', 'date');
 })();
 </script>
 </body>
