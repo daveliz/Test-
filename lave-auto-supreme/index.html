@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lave-auto Suprême | Lavage à la main et esthétique automobile à Québec</title>
+<meta name="description" content="Lavage à la main, esthétique automobile, traitement Nano et réparation de pare-brise au 165, boulevard Louis-XIV, à Québec, près des Galeries de la Capitale. 418 624-1078.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Jetons de design
+   La règle : les surfaces foncées sont de la peinture (carrosserie),
+   les surfaces claires sont l'atelier. Rien d'autre n'est foncé.
+   ============================================================ */
+:root {
+  /* Couleurs */
+  --glace:      #EEF2F4;  /* fond de page */
+  --mousse:     #FFFFFF;  /* surfaces surélevées */
+  --bitume:     #16202A;  /* encre et peinture */
+  --bitume-2:   #22313F;  /* peinture, reflet */
+  --acier:      #55626E;  /* texte secondaire (6,0:1 sur glace) */
+  --trait:      #C9D2D8;  /* filets et bordures */
+  --calcium:    #CFC8B8;  /* pellicule de sel */
+  --lave-glace: #0B5FD8;  /* accent, liquide lave-glace (5,6:1 sur blanc) */
+  --lave-glace-clair: #6FB0FF; /* accent sur peinture */
+
+  /* Typographie : Archivo, axe de largeur.
+     Échelle tierce majeure (1,25) sur base 18 px. */
+  --f-famille: "Archivo", "Helvetica Neue", sans-serif;
+  --t-xs:   0.8rem;    /* 14,4 */
+  --t-s:    0.889rem;  /* 16 */
+  --t-base: 1.125rem;  /* 18 */
+  --t-m:    1.406rem;  /* 22,5 */
+  --t-l:    1.758rem;  /* 28 */
+  --t-xl:   2.197rem;  /* 35 */
+  --t-2xl:  2.747rem;  /* 44 */
+  --t-3xl:  3.433rem;  /* 55 */
+  --t-hero: clamp(2.5rem, 8vw, 7.75rem);
+
+  --large:  125;  /* largeur « écusson » pour titres */
+  --normal: 100;
+
+  /* Espacement, base 4 */
+  --e-1: 4px;   --e-2: 8px;   --e-3: 12px;  --e-4: 16px;
+  --e-5: 24px;  --e-6: 32px;  --e-7: 48px;  --e-8: 64px;
+  --e-9: 96px;  --e-10: 128px;
+
+  --gouttiere: clamp(20px, 4vw, 56px);
+  --largeur-max: 1320px;
+
+  /* Rayons : hiérarchie, pas un seul rayon partout */
+  --r-controle: 6px;
+  --r-panneau: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--glace);
+  color: var(--bitume);
+  font-family: var(--f-famille);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  font-variation-settings: "wdth" var(--normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--lave-glace);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visuellement-cache {
+  position: absolute !important; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.contenant {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+/* Titres : largeur écusson */
+.titre {
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Boutons */
+.bouton {
+  display: inline-flex; align-items: center; gap: var(--e-3);
+  min-height: 52px;
+  padding: var(--e-3) var(--e-5);
+  border-radius: var(--r-controle);
+  font: inherit;
+  font-weight: 650;
+  font-size: var(--t-base);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.bouton--plein { background: var(--lave-glace); color: var(--mousse); }
+.bouton--plein:hover { background: #084DB0; }
+.bouton--contour { border-color: var(--bitume); color: var(--bitume); }
+.bouton--contour:hover { background: var(--bitume); color: var(--mousse); }
+
+/* ============================================================
+   En-tête
+   ============================================================ */
+.entete {
+  padding-block: var(--e-5);
+}
+.entete__rangee {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--e-5);
+}
+.marque {
+  display: inline-flex; flex-direction: column;
+  text-decoration: none;
+  line-height: 1;
+}
+.marque__nom {
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 850;
+  font-size: var(--t-m);
+  letter-spacing: -0.01em;
+}
+.marque__metier {
+  font-size: var(--t-xs);
+  color: var(--acier);
+  margin-top: var(--e-1);
+}
+.nav { display: flex; align-items: center; gap: var(--e-6); }
+.nav__liens { display: flex; gap: var(--e-5); list-style: none; margin: 0; padding: 0; }
+.nav__liens a {
+  text-decoration: none;
+  font-size: var(--t-s);
+  font-weight: 550;
+  padding-block: var(--e-2);
+  border-bottom: 2px solid transparent;
+}
+.nav__liens a:hover { border-bottom-color: var(--lave-glace); }
+.nav__tel {
+  font-variation-settings: "wdth" 110;
+  font-weight: 750;
+  font-size: var(--t-base);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav__tel:hover { color: var(--lave-glace); }
+
+@media (max-width: 960px) {
+  .nav__liens { display: none; }
+}
+
+/* ============================================================
+   Héros : le panneau de carrosserie et la raclette
+   ============================================================ */
+.heros { padding-bottom: var(--e-9); }
+
+.panneau {
+  --essuie: 0%;               /* position de la raclette */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--r-panneau);
+  min-height: clamp(420px, 68vh, 680px);
+  display: flex; align-items: flex-end;
+  padding: clamp(28px, 5vw, 72px);
+  color: #F4F7F9;
+  /* Peinture bleu nuit, avec la courbe d'une portière */
+  background:
+    radial-gradient(120% 90% at 85% -10%, #2E4256 0%, transparent 55%),
+    linear-gradient(172deg, var(--bitume-2) 0%, var(--bitume) 52%, #0F1820 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+/* Reflet de néon d'atelier sur le vernis */
+.panneau::before {
+  content: "";
+  position: absolute; inset: -20% -10%;
+  background:
+    linear-gradient(104deg,
+      transparent 38%,
+      rgba(255,255,255,.07) 41%,
+      rgba(255,255,255,.16) 42.5%,
+      rgba(255,255,255,.07) 44%,
+      transparent 47%),
+    linear-gradient(104deg,
+      transparent 55%,
+      rgba(255,255,255,.05) 56.5%,
+      transparent 58%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.panneau__titre {
+  font-size: var(--t-hero);
+  line-height: .9;
+  letter-spacing: -0.035em;
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--large);
+  margin: 0;
+}
+.panneau__titre span { display: block; }
+
+/* Pellicule de sel : couvre tout ce qui est à droite de la raclette */
+.pellicule {
+  position: absolute; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  clip-path: inset(0 0 0 var(--essuie));
+  background-color: rgba(207, 200, 184, .30);
+  background-image:
+    /* plaques de calcium, plus denses par endroits */
+    radial-gradient(60% 45% at 30% 30%, rgba(226, 220, 206, .38), transparent 70%),
+    radial-gradient(50% 40% at 80% 60%, rgba(226, 220, 206, .32), transparent 70%),
+    radial-gradient(70% 30% at 55% 95%, rgba(196, 184, 160, .55), transparent 75%),
+    /* coulisses de slush séchée */
+    repeating-linear-gradient(94deg,
+      transparent 0 34px,
+      rgba(235, 230, 218, .10) 34px 37px,
+      transparent 37px 61px,
+      rgba(255, 255, 255, .12) 61px 62px,
+      transparent 62px 97px),
+    /* grain de calcium */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95  0 0 0 0 .93  0 0 0 0 .88  0 0 0 1.7 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-backdrop-filter: blur(1.5px) saturate(.4) brightness(1.15);
+  backdrop-filter: blur(1.5px) saturate(.4) brightness(1.15);
+}
+
+/* La raclette */
+.raclette {
+  position: absolute; top: 0; bottom: 0;
+  left: var(--essuie);
+  z-index: 2;
+  width: 0;
+  pointer-events: none;
+}
+.raclette__lame {
+  position: absolute; top: 0; bottom: 0; left: -5px;
+  width: 10px;
+  background: linear-gradient(90deg, #0A0F14, #2A3642 60%, #0A0F14);
+  box-shadow: -6px 0 14px rgba(0,0,0,.35);
+}
+/* Le filet d'eau laissé juste derrière la lame */
+.raclette__lame::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: -14px; width: 10px;
+  background: linear-gradient(90deg, transparent, rgba(160, 205, 255, .28));
+}
+.raclette__poignee {
+  position: absolute; top: 50%; left: 0;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 132px;
+  border-radius: 26px;
+  background: var(--lave-glace);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.25);
+  display: grid; place-items: center;
+}
+.raclette__poignee svg { width: 20px; height: 56px; }
+
+.panneau__curseur {
+  position: absolute; inset: 0;
+  z-index: 3;
+  width: 100%; height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none; appearance: none;
+}
+.panneau__curseur:focus-visible ~ .raclette .raclette__poignee {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+.heros__consigne {
+  display: flex; justify-content: flex-end; align-items: center; gap: var(--e-2);
+  margin-top: var(--e-3);
+  font-size: var(--t-s);
+  color: var(--acier);
+}
+
+/* Sous le panneau : la promesse, les gestes à poser */
+.heros__suite {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e-6) var(--e-5);
+  margin-top: var(--e-7);
+  align-items: end;
+}
+.heros__chapeau {
+  grid-column: 1 / span 7;
+  font-size: var(--t-m);
+  line-height: 1.45;
+  max-width: 36ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+.heros__actions {
+  grid-column: 8 / -1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-4);
+}
+.heros__boutons { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.ouverture {
+  display: flex; align-items: center; gap: var(--e-2);
+  font-size: var(--t-s);
+  color: var(--acier);
+  margin: 0;
+}
+.ouverture__voyant {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--acier);
+  flex: none;
+}
+.ouverture[data-etat="ouvert"] .ouverture__voyant { background: #1B9E5A; }
+
+@media (max-width: 860px) {
+  .heros__chapeau, .heros__actions { grid-column: 1 / -1; }
+  .raclette__poignee { width: 40px; height: 96px; top: 32%; }
+}
+@media (max-width: 520px) {
+  .marque__nom { font-size: var(--t-base); white-space: nowrap; }
+  .nav__tel { font-size: var(--t-s); }
+  .entete__rangee { gap: var(--e-3); }
+  .marque__metier { display: none; }
+}
+
+/* ============================================================
+   Proposition de valeur : à la main, dans l'ordre
+   ============================================================ */
+.main {
+  background: var(--mousse);
+  padding-block: var(--e-10);
+  border-block: 1px solid var(--trait);
+}
+.main__grille {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e-7) var(--e-5);
+}
+.main__intro { grid-column: 1 / span 5; }
+.main__intro .titre { font-size: var(--t-3xl); }
+.main__intro p {
+  margin: var(--e-5) 0 0;
+  max-width: 38ch;
+  color: var(--acier);
+}
+.etapes {
+  grid-column: 7 / -1;
+  list-style: none; margin: 0; padding: 0;
+  counter-reset: etape;
+}
+.etape {
+  counter-increment: etape;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--e-4);
+  padding-block: var(--e-5);
+  border-top: 1px solid var(--trait);
+}
+.etape:last-child { border-bottom: 1px solid var(--trait); }
+.etape::before {
+  content: counter(etape);
+  font-variation-settings: "wdth" var(--large);
+  font-weight: 800;
+  font-size: var(--t-2xl);
+  line-height: .9;
+  color: var(--lave-glace);
+}
+.etape h3 {
+  margin: 0;
+  font-size: var(--t-m);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  line-height: 1.2;
+}
+.etape p { margin: var(--e-2) 0 0; color: var(--acier); max-width: 52ch; }
+
+@media (max-width: 860px) {
+  .main__intro, .etapes { grid-column: 1 / -1; }
+  .main__intro .titre { font-size: var(--t-2xl); }
+  .etape { grid-template-columns: 3rem 1fr; }
+  .etape::before { font-size: var(--t-xl); }
+}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="contenant entete__rangee">
+    <a class="marque" href="#haut" aria-label="Lave-auto Suprême, accueil">
+      <span class="marque__nom">Lave-auto Suprême</span>
+      <span class="marque__metier">Esthétique automobile à Québec</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul class="nav__liens">
+        <li><a href="#forfaits">Forfaits</a></li>
+        <li><a href="#nano">Traitement Nano</a></li>
+        <li><a href="#carte">Carte privilège</a></li>
+        <li><a href="#nous-trouver">Nous trouver</a></li>
+      </ul>
+      <a class="nav__tel" href="tel:+14186241078">418 624-1078</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+
+  <!-- ========== Héros ========== -->
+  <section class="heros" aria-labelledby="heros-titre">
+    <div class="contenant">
+      <div class="panneau" id="panneau">
+        <h1 class="panneau__titre" id="heros-titre">
+          <span>Le sel part.</span>
+          <span>Le lustre</span>
+          <span>reste.</span>
+        </h1>
+
+        <div class="pellicule" aria-hidden="true"></div>
+
+        <input class="panneau__curseur" id="curseur" type="range" min="0" max="100" value="0"
+               aria-label="Passer la raclette sur le panneau" aria-valuetext="Panneau nettoyé à 0 %">
+
+        <div class="raclette" aria-hidden="true">
+          <div class="raclette__lame"></div>
+          <div class="raclette__poignee">
+            <svg viewBox="0 0 20 56" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round">
+              <line x1="6" y1="6" x2="6" y2="50"/><line x1="14" y1="6" x2="14" y2="50"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="heros__consigne" aria-hidden="true">Glissez la raclette pour enlever le calcium.</p>
+
+      <div class="heros__suite">
+        <p class="heros__chapeau">
+          Lavage à la main et esthétique automobile sur le boulevard Louis-XIV, à deux pas des Galeries de la Capitale. On enlève l'hiver de votre véhicule, puis on le protège pour le prochain.
+        </p>
+        <div class="heros__actions">
+          <div class="heros__boutons">
+            <a class="bouton bouton--plein" href="tel:+14186241078">Appeler pour un rendez-vous</a>
+            <a class="bouton bouton--contour" href="#forfaits">Voir les forfaits</a>
+          </div>
+          <p class="ouverture" id="ouverture" data-etat="inconnu">
+            <span class="ouverture__voyant" aria-hidden="true"></span>
+            <span id="ouverture-texte">Lundi au vendredi de 8 h à 17 h, samedi de 8 h à 13 h</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Proposition de valeur ========== -->
+  <section class="main" aria-labelledby="main-titre">
+    <div class="contenant main__grille">
+      <div class="main__intro">
+        <h2 class="titre" id="main-titre">Lavé à la main, pas aux rouleaux.</h2>
+        <p>
+          Les brosses d'un lave-auto automatique frottent le sable et le calcium sur votre vernis. Chez nous, des professionnels d'expérience lavent chaque véhicule à la main, du toit jusqu'aux bas de caisse.
+        </p>
+      </div>
+      <ol class="etapes">
+        <li class="etape">
+          <div>
+            <h3>Prélavage du calcium</h3>
+            <p>On décolle le sel et la slush séchée à l'eau tiède avant de toucher la peinture, pour ne pas la rayer.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <div>
+            <h3>Lavage à la main</h3>
+            <p>Mitaine et savon doux sur la carrosserie, brosses dédiées pour les jantes, les passages de roues et les seuils de portes.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <div>
+            <h3>Séchage et finition</h3>
+            <p>Séchage en microfibre, vitres faites des deux côtés, pneus lustrés. Pas de traces d'eau sur le capot.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <div>
+            <h3>Inspection avec vous</h3>
+            <p>On fait le tour du véhicule ensemble avant de vous remettre les clés.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- Raclette ---------- */
+(function () {
+  const panneau = document.getElementById('panneau');
+  const curseur = document.getElementById('curseur');
+  const titre = document.getElementById('heros-titre');
+
+  // La raclette s'arrête juste après le titre : il est toujours lisible
+  // au repos, et le reste du panneau montre l'« avant ».
+  function calculerRepos() {
+    const cadre = panneau.getBoundingClientRect();
+    let droite = 0;
+    const plage = document.createRange();
+    plage.selectNodeContents(titre);
+    for (const r of plage.getClientRects()) droite = Math.max(droite, r.right);
+    const pct = ((droite - cadre.left) / cadre.width) * 100 + 5;
+    return Math.max(52, Math.min(90, pct));
+  }
+  let repos = 60;
+  let touche = false;
+
+  function poser(valeur) {
+    const v = Math.max(0, Math.min(100, valeur));
+    panneau.style.setProperty('--essuie', v + '%');
+    curseur.value = v;
+    curseur.setAttribute('aria-valuetext', 'Panneau nettoyé à ' + Math.round(v) + ' %');
+  }
+
+  curseur.addEventListener('input', () => poser(Number(curseur.value)));
+  curseur.addEventListener('pointerdown', () => { touche = true; }, { once: true });
+  curseur.addEventListener('keydown', () => { touche = true; }, { once: true });
+  window.addEventListener('resize', () => {
+    repos = calculerRepos();
+    if (!touche) poser(repos);
+  });
+
+  // Un seul mouvement orchestré au chargement : un coup de raclette.
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  repos = calculerRepos();
+  if (reduit) {
+    poser(repos);
+  } else {
+    let debut = null;
+    const duree = 1400;
+    const delai = 250;
+    function pas(t) {
+      if (touche) return;
+      if (debut === null) debut = t + delai;
+      const p = Math.max(0, Math.min(1, (t - debut) / duree));
+      const adouci = 1 - Math.pow(1 - p, 3);
+      poser(adouci * repos);
+      if (p < 1) requestAnimationFrame(pas);
+    }
+    requestAnimationFrame(pas);
+  }
+  });
+})();
+
+/* ---------- Ouvert maintenant ? (heure de Québec) ---------- */
+(function () {
+  const el = document.getElementById('ouverture');
+  const texte = document.getElementById('ouverture-texte');
+  // 0 = dimanche. Heures en décimal.
+  const horaire = { 1: [8, 17], 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 13] };
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const jours = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const jour = jours[parts.find(p => p.type === 'weekday').value];
+  const heure = Number(parts.find(p => p.type === 'hour').value) + Number(parts.find(p => p.type === 'minute').value) / 60;
+  const plage = horaire[jour];
+  if (plage && heure >= plage[0] && heure < plage[1]) {
+    el.dataset.etat = 'ouvert';
+    texte.textContent = 'Ouvert maintenant, jusqu’à ' + plage[1] + ' h';
+  } else {
+    el.dataset.etat = 'ferme';
+    // prochain jour d'ouverture
+    let j = jour, avant = plage && heure < plage[0];
+    if (!avant) { j = (j + 1) % 7; while (!horaire[j]) j = (j + 1) % 7; }
+    const noms = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const quand = avant ? 'aujourd’hui' : (j === (jour + 1) % 7 ? 'demain' : noms[j]);
+    texte.textContent = 'Fermé pour le moment. On ouvre ' + quand + ' à ' + horaire[j][0] + ' h.';
+  }
+})();
+</script>
+</body>
+</html>
